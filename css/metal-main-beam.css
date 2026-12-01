@@ -1,0 +1,129 @@
+/* ============================================================
+   js/../css/metal-ibeam.css
+   Калькулятор двутавра — ТОЛЬКО то, чего нет в общем style.css
+   (базовая тема «чертёжный лист», карточки, поля, .res, .cond,
+   .steps, .tab-btn, .term-hint, .note, canvas и т.д. берутся
+   из общего css/style.css)
+============================================================ */
+
+/* ---- Колонка из двух карточек справа от ввода ---- */
+.calc-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.calc-col>.card{margin-bottom:0}
+
+/* ---- Поле-контейнер (в общем файле есть только label.field) ---- */
+.field{display:flex;flex-direction:column;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);gap:5px}
+.field>label{cursor:pointer;font:inherit;color:inherit}
+input[type="number"][aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+input[type="checkbox"]{accent-color:var(--acc);width:15px;height:15px}
+.check-row{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink2);cursor:pointer}
+.note.bad{color:var(--danger)}
+.note.warn{color:var(--warning)}
+
+/* ---- Ползунки размеров: чертёжная шкала ---- */
+.slider-row{display:flex;align-items:center;gap:8px;margin-top:3px}
+input[type="range"].dim-slider{
+  -webkit-appearance:none;appearance:none;flex:1;width:100%;height:9px;padding:0;
+  border:1.5px solid var(--ink);border-radius:3px;background:var(--paper2);cursor:pointer;
+  transition:box-shadow var(--transition)}
+input[type="range"].dim-slider:hover{box-shadow:0 0 0 3px rgba(224,74,23,.12)}
+input[type="range"].dim-slider::-webkit-slider-runnable-track{height:6px;background:transparent;border-radius:2px}
+input[type="range"].dim-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;
+  border-radius:3px;background:var(--card);border:1.5px solid var(--ink);box-shadow:0 1px 0 rgba(27,35,46,.2);
+  transition:background .15s,border-color .15s,transform .15s}
+input[type="range"].dim-slider:hover::-webkit-slider-thumb{border-color:var(--acc);background:#fff;transform:scale(1.08)}
+input[type="range"].dim-slider:active::-webkit-slider-thumb{background:var(--acc);border-color:var(--acc);transform:scale(1.02)}
+input[type="range"].dim-slider::-moz-range-track{height:6px;background:transparent;border-radius:2px}
+input[type="range"].dim-slider::-moz-range-thumb{width:14px;height:14px;border-radius:3px;background:var(--card);
+  border:1.5px solid var(--ink);box-shadow:0 1px 0 rgba(27,35,46,.2)}
+input[type="range"].dim-slider:hover::-moz-range-thumb{border-color:var(--acc);background:#fff}
+input[type="range"].dim-slider:active::-moz-range-thumb{background:var(--acc);border-color:var(--acc)}
+input[type="range"].dim-slider:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.slider-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;
+  letter-spacing:.04em;color:var(--ink2);opacity:.8}
+.field.tuning input[type="number"]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(224,74,23,.14)}
+.field.tuning .slider-scale{opacity:1;color:var(--acc)}
+.field.tuning>label{color:var(--acc)}
+
+/* ---- Чертёж сечения и легенда размеров ---- */
+.sketch{display:flex;justify-content:center;padding:4px 0 2px}
+.sketch svg{width:100%;max-width:400px;height:auto;display:block}
+.dim-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:10px}
+.dim-item{display:flex;align-items:baseline;gap:5px;padding:7px 10px;background:var(--paper2);
+  border:1px solid var(--line);border-left:3px solid var(--dc,var(--ink));border-radius:var(--radius-sm);
+  font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink2);
+  transition:border-color var(--transition),background var(--transition)}
+.dim-item .dk{font-weight:600;font-size:12px;color:var(--dc,var(--ink))}
+.dim-item b{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:auto}
+.dim-item .du{font-size:9px}
+.dim-item.dh{--dc:#2c5d9e}
+.dim-item.db{--dc:#1b232e}
+.dim-item.dt{--dc:#b45309}
+.dim-item.ds{--dc:#e04a17}
+.dim-item.flash{border-color:var(--acc);background:#fff}
+
+/* ---- Проверка прочности: состояния и шкала использования ---- */
+.res .v.small{font-size:13px;line-height:1.4}
+.cond{margin:14px 0 0}
+.cond .cond-title{font-family:var(--disp);font-size:13px;font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase}
+.cond-warn{border-left-color:var(--warning)}
+.cond-bad{border-left-color:var(--danger)}
+.cond-ok .cond-title{color:var(--success)}
+.cond-warn .cond-title{color:var(--warning)}
+.cond-bad .cond-title{color:var(--danger)}
+.util-track{height:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:3px;margin:8px 0 6px;overflow:hidden}
+.util-fill{height:100%;width:0;background:var(--success);transition:width .35s ease,background .3s}
+.cond-warn .util-fill{background:var(--warning)}
+.cond-bad .util-fill{background:var(--danger);animation:pulse-danger 1.2s infinite}
+
+/* ---- Панель вкладок/действий и строка положения сечения ---- */
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar .section-tabs{margin-bottom:0}
+.toolbar .spacer{flex:1}
+.tab-btn.acc.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.x-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.x-row input[type="range"]{flex:1;min-width:150px}
+.x-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+
+/* ---- Полотна: рамка на обёртке, canvas без рамки ---- */
+.beam-wrap{position:relative;height:264px;background:#fff;border:1.5px solid var(--ink);
+  border-radius:var(--radius-sm);overflow:hidden}
+.beam-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  border:none;background:transparent;cursor:ew-resize;touch-action:none}
+.viz{display:grid;grid-template-columns:92px minmax(200px,1fr) 92px 66px;gap:10px;height:430px;
+  grid-template-areas:"sig heat tau bar"}
+.cell{position:relative;min-height:0;background:#fff;border:1.5px solid var(--ink);
+  border-radius:var(--radius-sm);overflow:hidden}
+.cell canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  border:none;background:transparent}
+.cell-sig{grid-area:sig}
+.cell-heat{grid-area:heat}
+.cell-tau{grid-area:tau}
+.cell-bar{grid-area:bar}
+#cvHeat{transition:opacity .16s}
+#cvHeat.swap{opacity:.35}
+#cvProbe{cursor:crosshair;touch-action:none}
+.probe-grid{margin-top:12px}
+
+/* ---- Полосы прокрутки в палитре листа ---- */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--line);border:2px solid var(--paper2);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) var(--paper2)}
+
+/* ---- Адаптация ---- */
+@media (max-width:640px){
+  .viz{grid-template-columns:1fr 56px;grid-template-rows:330px 170px;height:auto;
+    grid-template-areas:"heat bar" "sig tau"}
+  .beam-wrap{height:250px}
+}
+@media (prefers-reduced-motion:reduce){
+  .animate-in{animation:none}
+  .res .v.exceed,.cond-bad .util-fill{animation:none}
+  input[type="range"].dim-slider::-webkit-slider-thumb{transition:none}
+}

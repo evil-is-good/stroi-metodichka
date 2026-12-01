@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт напряжений в двутавре — СтройМетодичка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/metal-main-beam.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.html">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="0" y="0" width="36" height="36" fill="#fff"/>
+        <path d="M8 7h20v5h-7v12h7v5H8v-5h7V12H8V7z" fill="#e04a17"/>
+        <path d="M4 32h28" stroke="#1b232e" stroke-width="1.5"/>
+      </svg>
+      СтройМетодичка
+    </a>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../../index.html">Главная</a><span class="sep">›</span>
+      <a href="../metal-structures.html">Металлические конструкции</a><span class="sep">›</span>
+      <a href="metal-beam-cell.html">Балочная клетка</a><span class="sep">›</span>
+      <span>Двутавр</span>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <a class="back-link" href="metal-beam-cell.html">← Назад к балочной клетке</a>
+  <h1 class="page-title">Расчёт напряжений в двутавре</h1>
+  <p class="page-sub">
+    Изгиб шарнирно-опёртой балки двутаврового сечения равномерной нагрузкой:
+    эпюры <strong>M</strong> и <strong>Q</strong>, поле нормальных, касательных и
+    <span class="term-hint" tabindex="0" data-tip="Эквивалентное напряжение по энергетической теории прочности (Мизеса): σ_экв = √(σ² + 3τ²). Сравнивается с расчётным сопротивлением Ry.">эквивалентных</span>
+    напряжений в сечении.
+  </p>
+
+  <!-- Материал -->
+  <section class="card animate-in">
+    <div class="norm-grid">
+      <label class="field">Марка стали
+        <select id="steel">
+          <option value="C235">С235</option><option value="C245">С245</option>
+          <option value="C255">С255</option><option value="C345" selected>С345</option>
+          <option value="C345K">С345К</option><option value="C355">С355</option>
+          <option value="C390">С390</option><option value="C440">С440</option>
+          <option value="C550">С550</option><option value="C590">С590</option>
+          <option value="C690">С690</option>
+        </select>
+      </label>
+      <div class="field">
+        <span class="note" id="steelNote" style="margin-top:0"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="calc-grid">
+    <!-- Входные данные -->
+    <section class="card animate-in">
+      <h2>Входные данные</h2>
+      <div class="form-section">
+        <div class="field" id="fldH">
+          <label for="inH">Высота сечения h</label>
+          <span class="input-unit">
+            <input type="number" id="inH" value="300" min="80" max="2000" step="1">
+            <select class="unit-select" id="uH" aria-label="Единицы высоты сечения"><option>мм</option><option>см</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slH" min="80" max="2000" step="1" value="300" aria-label="Высота сечения h, мм">
+          </span>
+          <span class="slider-scale"><span id="slHMin">80 мм</span><span id="slHMax">1200 мм</span></span>
+        </div>
+
+        <div class="field" id="fldB">
+          <label for="inB">Ширина полки b</label>
+          <span class="input-unit">
+            <input type="number" id="inB" value="150" min="40" max="1000" step="1">
+            <select class="unit-select" id="uB" aria-label="Единицы ширины полки"><option>мм</option><option>см</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slB" min="40" max="1000" step="1" value="150" aria-label="Ширина полки b, мм">
+          </span>
+          <span class="slider-scale"><span id="slBMin">40 мм</span><span id="slBMax">500 мм</span></span>
+        </div>
+
+        <div class="field" id="fldS">
+          <label for="inS">Толщина стенки s</label>
+          <span class="input-unit">
+            <input type="number" id="inS" value="8" min="2" max="40" step="0.5">
+            <select class="unit-select" id="uS" aria-label="Единицы толщины стенки"><option>мм</option><option>см</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slS" min="2" max="40" step="0.1" value="8" aria-label="Толщина стенки s, мм">
+          </span>
+          <span class="slider-scale"><span id="slSMin">2 мм</span><span id="slSMax">40 мм</span></span>
+        </div>
+
+        <div class="field" id="fldT">
+          <label for="inT">Толщина полки t</label>
+          <span class="input-unit">
+            <input type="number" id="inT" value="12" min="3" max="60" step="0.5">
+            <select class="unit-select" id="uT" aria-label="Единицы толщины полки"><option>мм</option><option>см</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slT" min="3" max="60" step="0.1" value="12" aria-label="Толщина полки t, мм">
+          </span>
+          <span class="slider-scale"><span id="slTMin">3 мм</span><span id="slTMax">60 мм</span></span>
+        </div>
+
+        <div class="field" id="fldL">
+          <label for="inL">Длина пролёта l</label>
+          <span class="input-unit">
+            <input type="number" id="inL" value="6" min="0.5" max="24" step="0.1">
+            <select class="unit-select" id="uL" aria-label="Единицы длины пролёта"><option>м</option><option>см</option><option>мм</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slL" min="0.5" max="24" step="0.05" value="6" aria-label="Длина пролёта l, м">
+          </span>
+          <span class="slider-scale"><span id="slLMin">0.5 м</span><span id="slLMax">24 м</span></span>
+        </div>
+
+        <div class="field" id="fldQ">
+          <label for="inQ">Нагрузка q</label>
+          <span class="input-unit">
+            <input type="number" id="inQ" value="20" min="0" max="200" step="0.5">
+            <select class="unit-select" id="uQ" aria-label="Единицы нагрузки"><option>кН/м</option><option>Н/мм</option><option>кг/м</option></select>
+          </span>
+          <span class="slider-row">
+            <input type="range" class="dim-slider" id="slQ" min="0" max="200" step="0.25" value="20" aria-label="Нагрузка q, кН/м">
+          </span>
+          <span class="slider-scale"><span id="slQMin">0 кН/м</span><span id="slQMax">200 кН/м</span></span>
+        </div>
+
+        <label class="row check-row">
+          <input type="checkbox" id="sw"> Учитывать собственный вес балки
+        </label>
+        <div class="note" id="gNote">γ = 7850 кг/м³ · собственный вес выключен</div>
+        <div class="note" id="valNote"></div>
+      </div>
+    </section>
+
+    <div class="calc-col">
+      <!-- Чертёж сечения -->
+      <section class="card animate-in">
+        <h2>Сечение двутавра</h2>
+        <div class="sketch">
+          <svg id="sketch" viewBox="0 0 300 190" role="img" aria-label="Чертёж двутаврового сечения в масштабе с размерами"></svg>
+        </div>
+        <div class="dim-legend">
+          <span class="dim-item dh" id="legH"><span class="dk">h</span><b id="skH">300</b><span class="du">мм</span></span>
+          <span class="dim-item db" id="legB"><span class="dk">b</span><b id="skB">150</b><span class="du">мм</span></span>
+          <span class="dim-item dt" id="legT"><span class="dk">t</span><b id="skT">12</b><span class="du">мм</span></span>
+          <span class="dim-item ds" id="legS"><span class="dk">s</span><b id="skS">8</b><span class="du">мм</span></span>
+        </div>
+        <p class="note" id="skNote">Высота стенки hw = 276 мм · h/b = 2.00</p>
+        <p class="note">Чертёж сохраняет пропорции сечения и перестраивается при изменении размеров. Штрихпунктир — ось симметрии, штрих — нейтральная ось.</p>
+      </section>
+
+      <!-- Результаты -->
+      <section class="card animate-in">
+        <h2>Результаты расчёта</h2>
+
+        <div class="cond cond-ok" id="condBox">
+          <div class="cond-title" id="condTitle">Прочность обеспечена</div>
+          <div id="condText" aria-live="polite" style="margin-top:4px">—</div>
+          <div class="util-track"><div class="util-fill" id="utilFill"></div></div>
+          <div class="note" id="condNote" style="margin-top:2px">—</div>
+        </div>
+        
+        <p> ⠀ </p>
+
+        <div class="results">
+          <div class="res"><div class="k">Макс. момент M max</div>
+            <div class="v-row"><span class="v" id="rM">—</span><select class="unit-select unit-select-sm" id="rMUnit" aria-label="Единицы момента"><option>кН·м</option><option>Н·м</option><option>Н·мм</option></select></div></div>
+          <div class="res"><div class="k">Макс. поперечная сила Q max</div>
+            <div class="v-row"><span class="v" id="rQ">—</span><select class="unit-select unit-select-sm" id="rQUnit" aria-label="Единицы поперечной силы"><option>кН</option><option>Н</option></select></div></div>
+          <div class="res"><div class="k">Макс. нормальное σ max</div>
+            <div class="v-row"><span class="v" id="rSig">—</span><select class="unit-select unit-select-sm" id="rSigUnit" aria-label="Единицы нормальных напряжений"><option>МПа</option><option>кПа</option><option>Н/см²</option></select></div></div>
+          <div class="res"><div class="k">Макс. касательное τ max</div>
+            <div class="v-row"><span class="v" id="rTau">—</span><select class="unit-select unit-select-sm" id="rTauUnit" aria-label="Единицы касательных напряжений"><option>МПа</option><option>кПа</option><option>Н/см²</option></select></div></div>
+          <div class="res" id="resEq"><div class="k">Эквивалентное σ экв,max</div>
+            <div class="v-row"><span class="v" id="rEq">—</span><select class="unit-select unit-select-sm" id="rEqUnit" aria-label="Единицы эквивалентных напряжений"><option>МПа</option><option>кПа</option><option>Н/см²</option></select></div></div>
+          <div class="res"><div class="k">M(x) в сечении</div><div class="v" id="rMx">—</div></div>
+          <div class="res"><div class="k">Q(x) в сечении</div><div class="v" id="rQx">—</div></div>
+          <div class="res"><div class="k">Момент инерции I x</div><div class="v" id="rI">—</div></div>
+          <div class="res"><div class="k">Момент сопротивления W x</div><div class="v" id="rW">—</div></div>
+          <div class="res"><div class="k">Стат. момент S x</div><div class="v" id="rS">—</div></div>
+          <div class="res"><div class="k">Площадь A</div><div class="v" id="rA">—</div></div>
+          <div class="res"><div class="k">Погонная масса</div><div class="v" id="rMass">—</div></div>
+        </div>
+
+        <p> ⠀ </p>
+
+        <p class="note">
+          <span class="term-hint term-hint--start" tabindex="0" data-tip="Wx = Ix / (h/2). Чем больше момент сопротивления, тем меньше нормальные напряжения при том же моменте: σmax = M / Wx.">Момент сопротивления</span> и
+          <span class="term-hint" tabindex="0" data-tip="Статический момент половины сечения относительно нейтральной оси. Используется в формуле Журавского: τ = Q·Sx / (Ix·b(y)).">статический момент</span>
+          приведены для оси x–x (изгиб в вертикальной плоскости).
+        </p>
+
+        
+      </section>
+    </div>
+  </div>
+
+  <!-- Схема и эпюры -->
+  <section class="card animate-in">
+    <h2>Расчётная схема · эпюры M и Q</h2>
+    <div class="beam-wrap" id="wrapBeam"><canvas id="cvBeam"></canvas></div>
+    <p class="note">Кликните или потяните по эпюрам — положение исследуемого сечения x изменится. Эпюра M построена со стороны растянутых волокон.</p>
+  </section>
+
+  <!-- Поле напряжений -->
+  <section class="card animate-in">
+    <h2>Поле напряжений в сечении</h2>
+    <div class="toolbar">
+      <div class="section-tabs" id="compTabs">
+        <button class="tab-btn active" data-comp="sigma">σ</button>
+        <button class="tab-btn" data-comp="tau">τ</button>
+        <button class="tab-btn" data-comp="eq">σ<sub>экв  </sub></button>
+        <button class="tab-btn" data-comp="s1">σ<sub>1</sub></button>
+        <button class="tab-btn" data-comp="s3">σ<sub>3</sub></button>
+      </div>
+      <span class="spacer"></span>
+      <button class="tab-btn" id="btnPng">PNG</button>
+      <button class="tab-btn" id="btnReport">Отчёт</button>
+      <button class="tab-btn" id="btnReset">Сброс</button>
+    </div>
+    <div class="x-row">
+      <span class="x-label">Сечение x</span>
+      <input type="range" class="dim-slider" id="xSlider" min="0" max="1000" value="500" aria-label="Положение сечения по длине балки">
+      <span class="val" id="xVal">x = 3.00 м</span>
+      <button class="tab-btn acc active" id="btnMid">середина · max M</button>
+      <button class="tab-btn acc" id="btnSup">опора · max Q</button>
+      <button class="tab-btn active" id="btnDims" aria-pressed="true">размеры</button>
+    </div>
+    <div class="viz">
+      <div class="cell cell-sig" id="wrapSig"><canvas id="cvSig"></canvas></div>
+      <div class="cell cell-heat" id="wrapHeat"><canvas id="cvHeat"></canvas><canvas id="cvProbe"></canvas></div>
+      <div class="cell cell-tau" id="wrapTau"><canvas id="cvTau"></canvas></div>
+      <div class="cell cell-bar" id="wrapBar"><canvas id="cvBar"></canvas></div>
+    </div>
+
+    <div class="results probe-grid">
+      <div class="res"><div class="k" id="pYk">Точка · y = —</div><div class="v small" id="pZone">—</div></div>
+      <div class="res"><div class="k">σ нормальное</div><div class="v" id="pSig">—</div></div>
+      <div class="res"><div class="k">τ касательное</div><div class="v" id="pTau">—</div></div>
+      <div class="res"><div class="k">σ экв (Мизес)</div><div class="v" id="pEq">—</div></div>
+      <div class="res"><div class="k">σ₁ главное max</div><div class="v" id="pS1">—</div></div>
+      <div class="res"><div class="k">σ₃ главное min</div><div class="v" id="pS3">—</div></div>
+    </div>
+    <p class="note">
+      Наведите курсор на сечение — покажуться локальные напряжения в точке. Знак: «+» растяжение (низ), «−» сжатие (верх).
+      <span class="term-hint" tabindex="0" data-tip="Линия в сечении, где нормальные напряжения от изгиба равны нулю. Проходит через центр тяжести сечения.">Нейтральная ось</span> показана штриховой линией.
+      Шкала поля — по огибающей max M и max Q; эпюры σ и τ — для выбранного сечения x.
+    </p>
+  </section>
+
+  <!-- Порядок расчёта -->
+  <section class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Геометрические характеристики</span>
+        <p>Площадь, осевой момент инерции, момент сопротивления:</p>
+        <div class="step-formula" data-plain="A = 2·b·t + (h−2t)·s">$$A=2\,b\,t+(h-2t)\,s$$</div>
+        <div class="step-formula" data-plain="Ix = [b·h³ − (b−s)·(h−2t)³]/12">$$I_x=\frac{b\,h^3-(b-s)(h-2t)^3}{12}$$</div>
+        <div class="step-formula" data-plain="Wx = 2·Ix/h">$$W_x=\frac{2I_x}{h}$$</div>
+      </li>
+      <li>
+        <span class="step-title">Усилия в сечении</span>
+        <p>Для шарнирно-опёртой балки под равномерной нагрузкой:</p>
+        <div class="step-formula" data-plain="M(x) = q·x·(l−x)/2">$$M(x)=\frac{q\,x\,(l-x)}{2}$$</div>
+        <div class="step-formula" data-plain="Q(x) = q·(l/2−x)">$$Q(x)=q\left(\frac{l}{2}-x\right)$$</div>
+        <div class="step-formula" data-plain="Mmax = q·l²/8">$$M_{\max}=\frac{q\,l^2}{8}$$</div>
+        <div class="step-formula" data-plain="Qmax = q·l/2">$$Q_{\max}=\frac{q\,l}{2}$$</div>
+      </li>
+      <li>
+        <span class="step-title">Напряжения в точке сечения</span>
+        <p>Нормальные — по формуле Навье, касательные — по формуле Журавского; далее эквивалентное и главные напряжения:</p>
+        <div class="step-formula" data-plain="σ = M·y/Ix">$$\sigma=\frac{M\,y}{I_x}$$</div>
+        <div class="step-formula" data-plain="τ = Q·Sx(y)/(Ix·b(y))">$$\tau=\frac{Q\,S_x(y)}{I_x\,b(y)}$$</div>
+        <div class="step-formula" data-plain="σэкв = √(σ²+3τ²)">$$\sigma_{\text{экв}}=\sqrt{\sigma^2+3\tau^2}$$</div>
+        <div class="formula-line" data-plain="σ1,3 = σ/2 ± √( (σ/2)² + τ² )">$$\sigma_{1,3}=\frac{\sigma}{2}\pm\sqrt{\left(\frac{\sigma}{2}\right)^2+\tau^2}$$</div>
+      </li>
+      <li>
+        <span class="step-title">Проверка прочности</span>
+        <p>Сравнение с расчётными сопротивлениями стали (γc = 1):</p>
+        <div class="step-formula" data-plain="σэкв,max ≤ Ry">$$\sigma_{\text{экв,max}}\le R_y$$</div>
+        <div class="step-formula" data-plain="τmax ≤ Rs = 0.58·Ry">$$\tau_{\max}\le R_s=0.58\,R_y$$</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Формулы -->
+  <!--<section class="card animate-in">
+    <details class="formulas-details" open>
+      <summary>Расчётные формулы</summary>
+      <div class="formulas-body" id="formulasBody">
+        <div class="formula-title">Усилия</div>
+        <div class="formula-line" data-plain="Mmax = q·l²/8 ;  Qmax = q·l/2 ;  M(x) = q·x·(l−x)/2 ;  Q(x) = q·(l/2−x)">$$M_{\max}=\frac{q\,l^2}{8},\quad Q_{\max}=\frac{q\,l}{2},\quad M(x)=\frac{q\,x\,(l-x)}{2},\quad Q(x)=q\left(\frac{l}{2}-x\right)$$</div>
+        <div class="formula-title">Момент инерции двутавра</div>
+        <div class="formula-line" data-plain="Ix = [ b·h³ − (b−s)·(h−2t)³ ] / 12">$$I_x=\frac{b\,h^3-(b-s)\,(h-2t)^3}{12}$$</div>
+        <div class="formula-title">Момент сопротивления и статический момент</div>
+        <div class="formula-line" data-plain="Wx = 2·Ix/h ;  Sx = b·t·(h−t)/2 + s·(h−2t)²/8">$$W_x=\frac{2I_x}{h},\qquad S_x=\frac{b\,t\,(h-t)}{2}+\frac{s\,(h-2t)^2}{8}$$</div>
+        <div class="formula-title">Нормальные и касательные напряжения</div>
+        <div class="formula-line" data-plain="σ = M·y / Ix ;  τ = Q·Sx(y) / ( Ix·b(y) )">$$\sigma=\frac{M\,y}{I_x},\qquad \tau=\frac{Q\,S_x(y)}{I_x\,b(y)}$$</div>
+        <div class="formula-title">Эквивалентное напряжение (Мизес)</div>
+        <div class="formula-line" data-plain="σэкв = √( σ² + 3·τ² ) ≤ Ry">$$\sigma_{\text{экв}}=\sqrt{\sigma^2+3\tau^2}\ \le\ R_y$$</div>
+        <div class="formula-title">Главные напряжения</div>
+        <div class="formula-line" data-plain="σ1,3 = σ/2 ± √( (σ/2)² + τ² )">$$\sigma_{1,3}=\frac{\sigma}{2}\pm\sqrt{\left(\frac{\sigma}{2}\right)^2+\tau^2}$$</div>
+        <div class="formula-title">Проверка касательных напряжений</div>
+        <div class="formula-line" data-plain="τmax ≤ Rs = 0.58·Ry">$$\tau_{\max}\le R_s=0.58\,R_y$$</div>
+        <p class="formulas-source">СП 16.13330.2017, табл. В.3 — расчётные сопротивления стали. С. П. Тимошенко. Сопротивление материалов, ч. 1 — изгиб балок. Упругая стадия, гипотеза плоских сечений, γc = 1.</p>
+      </div>
+    </details>
+  </section>-->
+
+  <footer class="site-footer">
+    <strong>Расчёт напряжений в двутавровом сечении</strong> — теория изгиба Эйлера–Бернулли, упругая стадия.
+    Проверка прочности выполняется по СП 16.13330.2017 при γc = 1; значения Ry приняты по табл. В.3 для толщины полки t.
+    Расчёт носит учебный характер и не заменяет проектной проверки по всем предельным состояниям (устойчивость стенки, местная устойчивость, выносливость и пр.).
+  </footer>
+</div>
+
+<noscript><div class="wrap"><p class="note bad">Для работы калькулятора включите JavaScript.</p></div></noscript>
+
+<script src="../../js/steels.js"></script>
+<script src="../../js/metal-main-beam.js"></script>
+</body>
+</html>

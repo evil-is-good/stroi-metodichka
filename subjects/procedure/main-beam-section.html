@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.1. Компоновка сечения главной балки — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.1. Компоновка сечения главной балки</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.1. Компоновка поперечного сечения главной балки</h1>
+  <p class="page-sub">Определение высоты балки, толщины стенки и размеров поясов составного сварного двутавра</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p class="method-text">Главная балка перекрытия - это балка, которая несёт на себе всю нагрцзку и перекрытия и передает её на колонны. Из-за того что пролёт у неё большой, то не факт что можно, то не факт что существует прокатный двутавр, способный выдержать действующие на него нагрузки. Нет, ну может в вашем ванианте задания и реально подобрать прокатный. Но в рамках обучения строит научится подбирать составное сечение — из свариваемых всесте листов стенки и поясов. Попервой всё как при подборе сечения в случае балок настила и второстепенных. Наэодим требуемы момент сопротивления и подбираем под него сечение. Вот только раз в прокате нет подходящих сечений, то не получится просто найти нужное в <span class="term-hint term-hint--start" tabindex="0" data-tip="сортаменте">каталоге</span>. А значит придется самостоятельно подбирать все параметры сечения: высота балки $h$, толщина стенки $t_w$, толщина $t_f$ и ширина $b_f$ поясов с проверкой конструктивных требований. </p>
+    <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/I-sizes.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Параметры двутаврового сечения
+    </figcaption>
+  </figure>
+  <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/big-I.jpg" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 2</span>
+      Сварная двутавровая балка может быть реально биг.
+    </figcaption>
+  </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок компоновки</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Нагрузки на главную балку</span>
+        <p> Для начала, конечно, найдём нагрузку.  </p>
+        <p>Вес настила и балок настила, приведённый к площади:</p>
+        $$g_{н,n} = \rho_{\text{ст}} \cdot t_{\text{н}} \cdot g \qquad g_{б.н.,n} = \frac{\gamma_{\text{б.н.}} \cdot g \cdot k_{\text{б.н.}}}{L}$$
+        <p>Погонные нагрузки (грузовая полоса шириной $B$ — шаг главных балок):</p>
+        $$q_{n,\text{в.б.}} = (q_n + g_{н,n} + g_{б.н.,n}) \cdot B$$
+        $$q_{\text{в.б.}} = (q + g_{н,n} \cdot \gamma_f + g_{б.н.,n} \cdot \gamma_f) \cdot B$$
+        <p class="vars"> где $\gamma_f = 1.05$ - коэффициент запаса для собственного веса стальных конструций.  </p>
+      </li>
+      <li>
+        <span class="step-title">Расчётные усилия</span>
+        $$M_{\max} = \frac{q_{\text{г.б.}} \cdot L^2}{8} \cdot \alpha \qquad Q_{\max} = \frac{q_{\text{г.б.}} \cdot L}{2} \cdot \alpha$$
+        <p class="vars">где $\alpha$ — коэффициент учёта собственного веса балки. Предполагается что сама балка немпло весит и влияет на нагрузки. Но пока мы всё равно не знаем веса, то это вилами по воде, но можно для пристрелки взять, например $\alpha = 1.02$</p>
+      </li>
+      <li>
+        <span class="step-title">Требуемый момент сопротивления</span>
+        $$W_x^{\text{тр}} \ge \frac{M_{\max}}{C_1 \cdot R_y \cdot \gamma_c}$$
+      </li>
+      <li>
+        <span class="step-title">Что делать дальше</span>
+        <p> Ну нужно прикинуть какие-то параметры, потом проверить их. Есть всякие "эмпирические" формулы для прикидиывние размеров. Можно воспользоваться моим <a href="../calcs/metal-main-beam.html" class="btn-ghost">калькулятором</a>, по-переберать размеры и выбрать подходящий. Калькулятор просто определяет максимальнве напряжения возникающие в сечении по вормулам Навье и Журавского и проверяет что оно не больше критического для стали. Это естественно без учета пластичиских деформаций. А ещё, ясен-красен, придется проверять всё это дело на асякие потери устойчивости и критерии жесткости. Но зато будет с чего начать. Или можно воспользоваться формулами ниже. Или совместить.</p>
+      </li>
+      <li>
+        <span class="step-title">Высота балки</span>
+        <p>Начать можно вот с такой формулы: </p>
+        $$h_{\min} = \frac{5}{24} \cdot \frac{C_1 \cdot R_y \cdot \gamma_c \cdot L}{E \cdot [f/l]} \cdot \frac{q_{n,\text{г.б.}}}{q_{\text{г.б.}}}$$
+        <p> Она позволяет определить минимально необходимую высоту сечения балки $h$ из условия жёсткости.</p>
+        <details class="guide-collapse">
+    <summary class="guide-collapse__summary">
+      Это не просто какая-то рандомная формула, под спойлером поместил её вывод.
+    </summary>
+    <div class="guide-collapse__body">
+      $$f = \frac{5}{384} \frac{L^4q_n}{EI_x}$$
+      $$\frac{f}{L} = \frac{5}{384} \frac{L^3q_n}{EI_x}$$
+      $$I_x = \frac{W_xh}{2}$$
+      $$W_x^{\text{тр}} \ge \frac{M_{\max}}{C_1 R_y \gamma_c}$$
+      $$M_{\max} = \frac{q L^2}{8}$$
+      $$\frac{5 L^3q_n}{384EI_x} = \frac{5 L^3q_n2}{384EW_Xh} = \frac{5 L^3q_n}{192 E W_X h} = \frac{5 L^3 q_n C_1 R_y \gamma_c 8}{192 E q L^2 h} = \frac{5 L q_n C_1 R_y \gamma_c}{24 E q h}$$
+      <p> Этот прогиб должен быть не больше допустимого. </p>
+      $$\frac{5 L q_n C_1 R_y \gamma_c}{24 E q h} \le [f/l]$$
+      $$h \ge \frac{5 L q_n C_1 R_y \gamma_c}{24 E q [f/l]} $$
+    </div>
+  </details>
+
+        <p class="vars">где $[f/l]$ — предельный относительный прогиб главной балки. Для весьма длинных главных балок перекрытий (длинее 6 метров) это $1/250$, по СП 20.13330.2016, приложени Д, таблица Д.1). У Мандрикова указано $1/400$, я хз откуда он это взял, в СП такого нет.</p>
+        <p> Это минимальная высота балки, при которой прогиб не превышают установленный. Но при такой высоте балка может оказаться слишком "жирной", у неё будет слишком большая площадь сечения. Если сечение делать выше, оно становится жесче, и можно делать его тоньше. Но там зависимость получается не линейной и после некоторого занчения площадь сечения опять начинает расти. </p>
+        <table class="data-table">
+  <tr>
+    <th>$h$, мм</th>
+    <th>$A_f$ (одной полки), см²</th>
+    <th>$A_w$, см²</th>
+    <th>$A$, см²</th>
+    <th>масса, кг/м</th>
+    <th>перерасход</th>
+  </tr>
+  <tr>
+    <td>650 = $h_{\min}$</td>
+    <td>62,7</td>
+    <td>35,8</td>
+    <td>161,3</td>
+    <td>126,6</td>
+    <td>+12 %</td>
+  </tr>
+  <tr>
+    <td>800</td>
+    <td>44,2</td>
+    <td>53,3</td>
+    <td>148,1</td>
+    <td>116,2</td>
+    <td>+2,7 %</td>
+  </tr>
+  <tr>
+    <td>930 ≈ $h_{опт}$</td>
+    <td>36,4</td>
+    <td>72,1</td>
+    <td>144,8</td>
+    <td>113,7</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>1100</td>
+    <td>26,9</td>
+    <td>100,8</td>
+    <td>149,0</td>
+    <td>117,0</td>
+    <td>+3 %</td>
+  </tr>
+  <tr>
+    <td>1300</td>
+    <td>21,0</td>
+    <td>140,8</td>
+    <td>163,1</td>
+    <td>128,0</td>
+    <td>+12,6 %</td>
+  </tr>
+</table>
+        <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/h_opt.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 3</span>
+      Оптимизация высоты сечения.
+    </figcaption>
+  </figure>   
+        <p>Такое значение, которое попадает в "ложбину" графика называется оптимальным. Оптимальная высота при минимальном расхода стали. Для её определения можно применить формулу:</p>
+        $$h_{\text{опт}} = \sqrt[3]{\frac{3}{2} \cdot W_x \cdot \lambda_w}$$
+        <p class="vars">где $\lambda_w = h_w / t_w$ — гибкость стенки.</p>
+        <p> Однако, как видно, справа от равенства у нас стоит сразу и высота и толщина стенки. То есть чтобы найти одну только высоту балки мы уже должны знать отношение высоты стенки к её толщине. Опять надо подбирать.  </p>
+        <p> Но гибкость стенки $\lambda_w$ не может быть любой, существуют ограничения. Например она не должна терять местную устойчивость если будет слишком гибкой, стенку потенциально может выпучить в сторону. Для оценки гибкости существует следующая формула:</p>
+        $$\lambda_w = \frac{h_{w}}{t_{w}} \sqrt{\frac{R_y}{E}} \le \lambda_{uw}$$
+        <p class="vars">здесь $\lambda_{uw}$  — предельная условная гибкость стенки по СП 16.13330.2017 п. 8.5.1. В случае отсутсвия местного напряжения $\lambda_{uw} = 3.5$</p>
+        <p>Значит берем $\lambda_w$ меньше $3.5 \cdot \sqrt{\frac{E}{R_y}}$, и вычисляем $h_{\text{опт}}$.  </p>
+
+
+
+        <!--<table class="data-table">
+          <tr><th>$h$, м</th><th>1</th><th>1,5</th><th>2</th><th>3</th></tr>
+          <tr><td>$t_w$, мм</td><td>8…10</td><td>10…12</td><td>12…14</td><td>16…18</td></tr>
+          <tr><td>$\lambda_w$</td><td>100…125</td><td>125…150</td><td>145…165</td><td>165…185</td></tr>
+        </table>
+        <p>Строительная высота, заложенная в проекте перекрытия:</p>
+        $$h_{\text{стр}} = h_{\text{перекр}} - t_{\text{н}} - h_{\text{б.н.}} - \Delta$$
+        <p>где $\Delta$ — технологический зазор.</p>
+        <div class="cond">Окончательно: $$h \ge h_{\min}; \qquad h \approx h_{\text{опт}}; \qquad h \le h_{\text{стр}}$$</div>
+        <p>Высота стенки $h_w$ принимается по сортаменту листового проката (ГОСТ 19903-74*).</p>-->
+      </li>
+      <li>
+        <span class="step-title">Толщина стенки</span>
+        <p>Из условия прочности на срез следует:</p>
+        $$A_w \ge \frac{3}{2} \cdot \frac{Q_{\max}}{R_s \cdot \gamma_c} \qquad (R_s = 0{,}58\,R_y)$$
+        <p> Площадь должна быть такой, стобы выдержать максимальные поперечные усилия. Берете такое, которое удовлетворяет усливию.</p>
+        <p> Теперь используя ту же гибкость можно определить и размемы сечения стенки, которая по сути представляет собой прямоугольниу: </p>
+        $$A_w = h_w \cdot t_w$$
+        $$\frac{A_w}{t_w^2} = \frac{h_w}{t_w} = \lambda_w$$
+        $$t_w = \sqrt{\frac{A_w}{\lambda_w}}$$
+        <p>Есть ещё такая формула "рациональной толщина из опыта проектирования" ($h_w$ в мм):</p>
+        $$t_w = 7 + 0{,}003 \cdot h_w \ \text{[мм]}$$
+          <p> Можно использовать для перепроверки. </p>
+      </li>
+      <li>
+        <span class="step-title">Толщина пояса</span>
+        <p> Ну мы уже знаем и площадь сечения стенки и её толщину. Найдем высоту: </p>
+        $$h_w = \frac{A_w}{t_w}$$
+        <p>тогда</p>
+        $$t_f = \frac{h-h_w}{2}$$
+        <p> Обычно, в типичных двутаврах, толщина посяса получается в полтора-три раза больне чем у стенки.  </p>
+        $$t_f = (1{,}5 \ldots 3) \cdot t_w$$
+      </li>
+      <li>
+        <span class="step-title">Ширина пояса</span>
+        <p>Из условия обеспечения требуемого момента сопротивления (моментом инерции поясов относительно собственной оси пренебрегают):</p>
+        $$b_f = \frac{6 \cdot W_x^{\text{тр}} \cdot h - h_w^3 \cdot t_w}{6 \cdot h_f^2 \cdot t_f}$$
+        <p>где $h_f = h_w + t_f$ — расстояние между осями поясов. Ширина принимается по сортаменту широкополосной стали (<a href="../../gost_82-70.html">ГОСТ 82-70*</a>).</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Конструктивные требования и местная устойчивость свеса пояса</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Требования к ширине пояса</span>
+        <div class="cond cond-ok">$$b_f = \frac{h}{5} \ldots \frac{h}{2}; \qquad b_f \le 30 \cdot t_f; \qquad b_f \ge 180 \ \text{мм и } b_f \ge \frac{h}{10}$$</div>
+      </li>
+      <li>
+        <span class="step-title">Местная устойчивость свеса пояса</span>
+        <p>Свес пояса $b_{ef} = \dfrac{b_f - t_w}{2}$; условная гибкость свеса:</p>
+        $$\lambda_f = \frac{b_{ef}}{t_f} \sqrt{\frac{R_y}{E}}$$
+        <div class="cond cond-ok">Для балок II класса (упругопластическая работа): $$\lambda_f \le \lambda_{uf} = \min\left( 0{,}11 \cdot \frac{h_f}{t_w} \sqrt{\frac{R_y}{E}};\ \frac{1}{2} \right)$$</div>
+      </li>
+      <li>
+        <span class="step-title">Итог компоновки</span>
+        <p>Фиксируются размеры сечения: $h_w$, $t_w$, $t_f$, $b_f$, $h_f$, $b_{ef}$, $h$. Далее выполняется проверочный расчёт (п. 2.2).</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="comparison.html"><span><span class="dir">Назад</span>1.8. Сравнение вариантов</span></a>
+    <a href="main-beam-checks.html" class="next"><span><span class="dir">Далее</span>2.2. Проверочный расчёт</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.1. Компоновка сечения главной балки</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт — по СП 16.13330.2017 «Стальные конструкции»; сортаменты — ГОСТ 19903-74* и ГОСТ 82-70*.
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
