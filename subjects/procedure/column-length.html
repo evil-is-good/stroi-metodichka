@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.1. Определение длины колонны — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>3.1. Длина колонны</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">3.1. Определение длины колонны</h1>
+  <p class="page-sub">Сбор нагрузок на колонну и определение геометрической и расчётной длины стержня</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p class="method-text">Колонна воспринимает нагрузку с грузовой площади — ячейки балочной клетки $B \times L$: временную и постоянную нагрузку перекрытия, вес настила, балок настила и главной балки (две половинки балки равны по сумме одной).</p>
+    <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/load_area.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Грузовая площадь колонны.
+    </figcaption>
+  </figure>
+    <p class="method-text">Геометрическая длина стержня определяется от верха настила до обреза фундамента с учётом высоты всех конструкций перекрытия; расчётная длина зависит от условий закрепления концов.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Нагрузки от собственного веса конструкций</span>
+        $$g_{n,н} = \rho_{\text{ст}} \cdot t_{\text{н}} \cdot g \qquad g_{n,б.н.} = \frac{\gamma_{\text{б.н.}} \cdot k_{\text{б.н.}} \cdot g}{L} \qquad g_{n,г.б.} = \frac{\rho_{\text{ст}} \cdot A_{\text{г.б.}} \cdot g}{B}$$
+        <div class="vars">
+          $g_{n,н}$ — вес настила; $g_{n,б.н.}$ — вес балок настила; $g_{n,г.б.}$ — вес главной балки (площадь сечения $A_{\text{г.б.}}$ умноженная на плотность стали); $\gamma_{\text{б.н.}}$ — погонная масса балки настила.
+        </div>
+      </li>
+      <li>
+        <span class="step-title">Продольные силы в колонне</span>
+        <p>Нормативная:</p>
+        $$N_n = (q_n + g_{n,н} + g_{n,б.н.} + g_{n,г.б.}) \cdot B \cdot L$$
+        <p>Расчётная:</p>
+        $$N = (q_n \cdot \gamma_{f,1} + g_{n,н} \cdot \gamma_{f,2} + g_{n,б.н.} \cdot \gamma_{f,3} + g_{n,г.б.} \cdot \gamma_{f,4}) \cdot B \cdot L$$
+        <p>где $\gamma_{f,1}$ — коэффициент надёжности для нагрузкеи; $\gamma_{f,2} = \gamma_{f,3} = \gamma_{f,4}$ — коэффициенты надёжности от собственного веса (по СП 20.13330.2016).</p>
+      </li>
+      <li>
+        <span class="step-title">Геометрическая длина стержня</span>
+        $$l = h_{\text{в.н.}} - (t_{\text{н}} + h_{\text{б.н.}} + h_{\text{г.б.}} + \Delta) + h_3$$
+        <div class="vars">
+          $h_{\text{в.н.}}$ — отметка верха настила; $\Delta$ — высота выступающей части опорного ребра главной балки; $h_3 = 0{,}5 \ldots 0{,}8$ м — заглубление базы колонны ниже уровня пола.
+        </div>
+      </li>
+      <li>
+        <span class="step-title">Расчётная длина стержня</span>
+        $$l_{ef} = \mu \cdot l$$
+        <p>Коэффициент расчётной длины $\mu$ зависит от условий закрепления оголовка и базы (схема — по таблицам СП 16.13330.2017). Для колонны с защемлённой базой и примыканием главной балки сбоку принимается $\mu = 0.7$, а при шарнирном закреплении — $\mu = 1$.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="main-beam-flange-welds.html"><span><span class="dir">Назад</span>2.9. Швы поясов балки</span></a>
+    <a href="column-section.html" class="next"><span><span class="dir">Далее</span>3.2. Сечение стержня колонны</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>3.1. Определение длины колонны</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Нагрузки — по СП 20.13330.2016; расчётные длины — по СП 16.13330.2017.
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
