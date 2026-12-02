@@ -77,7 +77,7 @@ function init(){
      slider:'slT',sstep:.1,sc:['slTMin','slTMax'],fld:'fldT',leg:'legT'},
     {n:'inL',u:'uL',k:'L',sym:'l',to:toM,from:fromM,base:'м',min:.5,max:24,step:.1,
      slider:'slL',sstep:.05,sc:['slLMin','slLMax'],fld:'fldL'},
-    {n:'inQ',u:'uQ',k:'q',sym:'q',to:toKNm,from:fromKNm,base:'кН/м',min:0,max:200,step:.5,
+    {n:'inQ',u:'uQ',k:'q',sym:'q',to:toKNm,from:fromKNm,base:'кН/м',min:0,max:1000,step:.5,
      slider:'slQ',sstep:.25,sc:['slQMin','slQMax'],fld:'fldQ'}
   ];
 
