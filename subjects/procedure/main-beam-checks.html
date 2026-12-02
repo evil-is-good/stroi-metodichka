@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.2. Проверочный расчёт главной балки — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.2. Проверочный расчёт</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.2. Проверочный расчёт главной балки</h1>
+  <p class="page-sub">Проверки прочности, жёсткости и несущей способности стенки для скомпонованного сечения</p>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Нагрузки с учётом собственного веса балки</span>
+        <p>Собственный вес учитывается через площадь принятого сечения:</p>
+        $$A = A_w + 2 A_f = h_w \cdot t_w + 2 \cdot b_f \cdot t_f$$
+        $$q_{n,\text{г.б.}}^{*} = q_{n,\text{г.б.}} + \rho_{\text{ст}} \cdot A \cdot g$$
+        $$q_{\text{г.б.}}^{*} = q_{\text{г.б.}} + \rho_{\text{ст}} \cdot A \cdot g \cdot \gamma_f$$
+        <p class="vars"> $\rho_{\text{ст}} - плотность стали, 7850 кг/м³$;  $\gamma_f$ - коэффициент запаса для собственного веса стали, 1.05. </p>
+        <p>Усилия в балке:</p>
+         $$M_{\max}^{*} = \dfrac{q_{\text{г.б.}}^{*} \cdot L^2}{8}$$
+         
+         $$Q_{\max}^{*} = \dfrac{q_{\text{г.б.}}^{*} \cdot L}{2}$$
+      </li>
+      <li>
+        <span class="step-title">Уточнение коэффициента C₁</span>
+        <p>Для составного сечения:</p>
+        $$\alpha_f = \frac{A_f}{A_w} = \frac{b_f \cdot t_f}{h_w \cdot t_w}$$
+        <p>В середине пролёта $\tau = 0$, поэтому $C_1 = C$; значение $C$ — <a href="../norms/sp_16_13330_e.html">по табл. Е.1 СП 16.13330.2017 </a> (при $\alpha_f < 0.25$ принимается ближайшее табличное значение для $0{,}25$).</p>
+        <table class="data-table">
+          <tr><th>$\alpha_f$</th><th>0,25</th><th>0,5</th><th>1,0</th></tr>
+          <tr><td>$C$</td><td>1,19</td><td>1,12</td><td>1,07</td></tr>
+        </table>
+      </li>
+      <li>
+        <span class="step-title">Геометрические характеристики сечения</span>
+        $$I_x = \frac{h_w^3 \cdot t_w}{12} + 2 \cdot \frac{h_f^2}{2} \cdot b_f \cdot t_f + 2 \cdot \frac{b_f \cdot t_f^3}{12}$$
+        $$W_x = \frac{2 \cdot I_x}{h}$$
+      </li>
+      <li>
+        <span class="step-title">Проверка прочности по нормальным напряжениям</span>
+        $$\sigma = \frac{M_{\max}^{*}}{C_1 \cdot W_x} \le R_y \cdot \gamma_c$$
+        <p>Контролируется недонапряжение:</p> 
+        $$\Delta\sigma = \dfrac{R_y \gamma_c - \sigma}{R_y \gamma_c} \cdot 100\%$$
+      </li>
+      <li>
+        <span class="step-title">Проверка прочности по касательным напряжениям</span>
+        $$\tau = \frac{3}{2} \cdot \frac{Q_{\max}^{*}}{h_w \cdot t_w} \le R_s \cdot \gamma_c$$
+      </li>
+      <li>
+        <span class="step-title">Проверка жёсткости</span>
+        $$f_{\max} = \frac{5}{384} \cdot \frac{q_{n,\text{г.б.}}^{*} \cdot L^4}{E \cdot I_x} \le [f]$$
+        <p>Предельный прогиб главной балки принимается по СП 20.13330.2016 (обычно $L/250$).</p>
+      </li>
+      <li>
+        <span class="step-title">Проверка стенки на местное смятие под балкой настила</span>
+        <p>Сила давления от балки настила: $P = q_{\text{б.н.}}\cdot l_{\text{б.н.}}$, по сути просто вес одной балки настила (две половинки смежных балок настила опирающихся на одну главгую).</p> 
+        <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/smat.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Схема распределения сосредоточенной нагрузки в стенке сварной балки
+    </figcaption>
+  </figure>
+  <p>Условная расчётная длина зоны смятия — давление распространяется от полки в стенку под углом 45° (СП 16.1333.2017 п. 8.2.2):</p>
+        $$l_{ef} = b_{f,\text{б.н.}} + 2 \cdot t_f$$
+        <div class="cond cond-ok">$$\sigma_{loc} = \frac{P}{t_w \cdot l_{ef}} \le R_y \cdot \gamma_c$$</div>
+      </li>
+      <li>
+        <span class="step-title">Несущая способность стенки в зоне развития пластических деформаций</span>
+        <!-- <div class="cond cond-ok">$$M_{\max}^{*} \le R_y \cdot \gamma_c \cdot h_f^2 \cdot t_w \cdot \left( \frac{A_f}{A_w} + \alpha \right)$$</div>
+        <p>где коэффициент $\alpha$ определяется по условной гибкости стенки и касательным напряжениям:</p>
+        $$\alpha = 0{,}24 - 0{,}15 \left(\frac{\tau}{R_s}\right)^2 - 8{,}5 \cdot 10^{-3} \cdot (\lambda_w - 2{,}2)^2$$
+        <p>Для сечения в середине пролёта, где развиваются пластические деформации, $\tau = 0$.</p> -->
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Результат раздела</h2>
+    <p class="method-text">При невыполнении любой из проверок размеры сечения (п. 2.1) корректируются и проверки повторяются. Дальнейшие этапы — конструирование балки переменного сечения (п. 2.3) и проверки общей и местной устойчивости (п. 2.4–2.6).</p>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="main-beam-section.html"><span><span class="dir">Назад</span>2.1. Компоновка сечения</span></a>
+    <a href="main-beam-variable.html" class="next"><span><span class="dir">Далее</span>2.3. Балка переменного сечения</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.2. Проверочный расчёт главной балки</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Проверки — по СП 16.13330.2017 «Стальные конструкции» и СП 20.13330.2016 «Нагрузки и воздействия».
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
