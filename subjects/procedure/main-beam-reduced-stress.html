@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.5. Приведённые напряжения — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.5. Приведённые напряжения</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.5. Проверка прочности главной балки по приведённым напряжениям</h1>
+  <p class="page-sub">Совместное действие нормальных, местных и касательных напряжений в стенке балки</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p class="method-text">В опорных сечениях стенки главной балки одновременно действуют: нормальные напряжения $\sigma$ от изгиба, и касательные напряжения $\tau$ от поперечной силы. Нужно учесть их совместное действие. Для этого используется формула эквивалентных напряженияй.</p>
+    <p>Нормальные напряжения $\sigma$ и касательные $\tau$ беруться в проверяемом сечении (как правило, в месте опирания ближайшей к опоре балки настила).</p>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок проверки</h2>
+
+    <ol class="steps">
+      <li>
+        <span class="step-title">Приведённые напряжения</span>
+        $$\sigma_{\text{эк}} = \sqrt{\sigma^2 + 3\,\tau^2}$$
+      </li>
+      
+
+      <!--<li>
+        <span class="step-title">Определение компонент напряжений</span>
+        <p>Нормальные напряжения $\sigma$ и касательные $\tau$ — в проверяемом сечении (как правило, в месте опирания ближайшей к опоре балки настила); местные напряжения:</p>
+        $$\sigma_{loc} = \sigma_{\text{см}} = \frac{P}{t_w \cdot l_{ef}}$$
+        <p>где $P$ — сила давления от балок настила; $l_{ef}$ — условная длина зоны смятия (п. 2.2).</p>
+      </li>-->
+      <li>
+        <span class="step-title">Условие прочности</span>
+        $$\sigma_{\text{пр}} \le R_y \cdot \gamma_c$$
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="main-beam-stability.html"><span><span class="dir">Назад</span>2.4. Общая устойчивость</span></a>
+    <a href="main-beam-web-stability.html" class="next"><span><span class="dir">Далее</span>2.6. Местная устойчивость стенки</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.5. Приведённые напряжения</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Проверка — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
