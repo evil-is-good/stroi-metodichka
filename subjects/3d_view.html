@@ -132,6 +132,7 @@ window.addEventListener('error', function(e){
         <div class="fld"><label>Шаг балок настила</label><div class="ctl"><input type="number" id="dnStep" value="1.5" min="0.5" max="4" step="0.25"><span class="unit">м</span></div></div>
       </div>
       <div class="secPrev"><div class="sw" id="svgDN"></div><div class="secMeta" id="metaDN"></div></div>
+      <div class="hint">раскладка по ячейкам · крайние — с привязкой</div>
     </section>
 
     <section id="secBlock">
@@ -144,10 +145,10 @@ window.addEventListener('error', function(e){
       </div>
       <div class="row">
         <div class="fld"><label>Сечение</label><div class="ctl select"><select id="scSel"></select><span class="unit"></span></div></div>
-        <div class="fld"><label>Шаг второстепенных</label><div class="ctl"><input type="number" id="scStep" value="3" min="1" max="6" step="0.5"><span class="unit">м</span></div></div>
+        <div class="fld"><label>Число в ячейке</label><div class="ctl"><input type="number" id="scCount" value="3" min="1" max="12" step="1"><span class="unit">шт</span></div></div>
       </div>
       <div class="secPrev"><div class="sw" id="svgSec"></div><div class="secMeta" id="metaSec"></div></div>
-      <div class="hint">между балками настила и главными</div>
+      <div class="hint">сдвиг на полшага · шаг = пролёт гл. балки / число</div>
     </section>
 
     <section>
@@ -293,6 +294,6 @@ window.addEventListener('error', function(e){
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../js/course-menu.js?v=7"></script>
-<script src="../js/3d_view.js?v=18"></script>
+<script src="../js/3d_view.js?v=20"></script>
 </body>
 </html>

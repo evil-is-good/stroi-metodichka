@@ -62,10 +62,10 @@
         <span class="step-title">Уточнение коэффициента C₁</span>
         <p>Для составного сечения:</p>
         $$\alpha_f = \frac{A_f}{A_w} = \frac{b_f \cdot t_f}{h_w \cdot t_w}$$
-        <p>В середине пролёта $\tau = 0$, поэтому $C_1 = C$; значение $C$ — <a href="../norms/sp_16_13330_e.html">по табл. Е.1 СП 16.13330.2017 </a> (при $\alpha_f < 0.25$ принимается ближайшее табличное значение для $0{,}25$).</p>
+        <p>В середине пролёта $\tau = 0$, поэтому $C_1 = C$; значение $C$ — по табл. Е.1 СП 16.13330.2017 (при $\alpha_f < 0.25$ принимается ближайшее табличное значение для $0.25$ - $1.19$):</p>
         <table class="data-table">
-          <tr><th>$\alpha_f$</th><th>0,25</th><th>0,5</th><th>1,0</th></tr>
-          <tr><td>$C$</td><td>1,19</td><td>1,12</td><td>1,07</td></tr>
+          <tr><th>$\alpha_f$</th><th>0,25</th><th>0,5</th><th>1,0</th><th>2,0</th></tr>
+          <tr><td>$C$</td><td>1,19</td><td>1,12</td><td>1,07</td><td>1,04</td></tr>
         </table>
       </li>
       <li>
@@ -75,7 +75,7 @@
       </li>
       <li>
         <span class="step-title">Проверка прочности по нормальным напряжениям</span>
-        $$\sigma = \frac{M_{\max}^{*}}{C_1 \cdot W_x} \le R_y \cdot \gamma_c$$
+        $$\sigma = \frac{M_{\max}^{*}}{C \cdot W_x} \le R_y \cdot \gamma_c$$
         <p>Контролируется недонапряжение:</p> 
         $$\Delta\sigma = \dfrac{R_y \gamma_c - \sigma}{R_y \gamma_c} \cdot 100\%$$
       </li>
@@ -90,13 +90,24 @@
       </li>
       <li>
         <span class="step-title">Проверка стенки на местное смятие под балкой настила</span>
-        <p>Сила давления от балки настила: $P = q_{\text{б.н.}}\cdot l_{\text{б.н.}}$, по сути просто вес одной балки настила (две половинки смежных балок настила опирающихся на одну главгую).</p> 
+        <p> Дело в том что на самом деле на главную балку действует не распределенная нагрузка, а несколько сосредоточенных от балок настила. И из-за этого в главной балке может локально образоваться вмятина, произойдёт сямтие стенки от сосредоточенной нагрузки. 
+          <figure class="guide-figure"></p>
+    <div class="guide-figure__media">
+      <img src="../../images/bug12.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Это не двутавр, а труба. И смяла баклу не балка свеху, а колонна снизу. Но думаю идею вы поняли.
+    </figcaption>
+  </figure>
+          
+          <p></p>Сила давления от балки настила: $P = q_{\text{б.н.}}\cdot l_{\text{б.н.}}$, по сути просто вес одной балки настила (две половинки смежных балок настила опирающихся на одну главную).</p> 
         <figure class="guide-figure">
     <div class="guide-figure__media">
       <img src="../../images/smat.png" alt="Схема балочной клетки" loading="lazy">
     </div>
     <figcaption class="guide-figure__caption">
-      <span class="guide-figure__label">Рис. 1</span>
+      <span class="guide-figure__label">Рис. 2</span>
       Схема распределения сосредоточенной нагрузки в стенке сварной балки
     </figcaption>
   </figure>
@@ -105,11 +116,15 @@
         $$\sigma_{loc} = \frac{P}{t_w \cdot l_{ef}} \le R_y \cdot \gamma_c$$
       </li>
       <li>
-        <span class="step-title">Несущая способность стенки в зоне развития пластических деформаций</span>
-        <!-- <div class="cond cond-ok">$$M_{\max}^{*} \le R_y \cdot \gamma_c \cdot h_f^2 \cdot t_w \cdot \left( \frac{A_f}{A_w} + \alpha \right)$$</div>
+        <span class="step-title">Прочность балки</span>
+        <p>Согласно СП 16.1333.2017 п. 8.2.3 прочность балки 2-о класса является достаточной при соблюдении усорвия:</p>
+        $$ M_{max} \le C \beta W_x R_y \gamma_c $$
+
+        
+        <!--<div class="cond cond-ok">$$M_{\max}^{*} \le R_y \cdot \gamma_c \cdot h_f^2 \cdot t_w \cdot \left( \frac{A_f}{A_w} + \alpha \right)$$</div>
         <p>где коэффициент $\alpha$ определяется по условной гибкости стенки и касательным напряжениям:</p>
         $$\alpha = 0{,}24 - 0{,}15 \left(\frac{\tau}{R_s}\right)^2 - 8{,}5 \cdot 10^{-3} \cdot (\lambda_w - 2{,}2)^2$$
-        <p>Для сечения в середине пролёта, где развиваются пластические деформации, $\tau = 0$.</p> -->
+        <p>Для сечения в середине пролёта, где развиваются пластические деформации, $\tau = 0$.</p>-->
       </li>
     </ol>
   </div>

@@ -221,7 +221,7 @@ const clamp = (v,a,b)=> Math.min(b, Math.max(a, v));
 function num(id, dflt){ const v = parseFloat($(id).value); return isNaN(v) ? dflt : v; }
 function gv(name){ return document.querySelector('input[name="'+name+'"]:checked').value; }
 const DEF = {spanG:9, stepG:3, countG:3, nAlong:2, elevDeck:4.2, colHw:300, colBf:260, colTf:14, colTw:9,
-girHw:500, girBf:240, girTf:16, girTw:10, dnSel:'18', dnStep:1.5, scSel:'20', scStep:3, deckT:8};
+girHw:500, girBf:240, girTf:16, girTw:10, dnSel:'18', dnStep:1.5, scSel:'20', scCount:3, deckT:8};
 function fillSelect(selId, gostKey){
 const sel = $(selId), prev = sel.value, tbl = SORT[gostKey];
 const pref = (gostKey === 'g8239') ? '№ ' : '';
@@ -246,9 +246,12 @@ count: clamp(Math.round(num('countG',3)), 2, 8),
 nAlong: clamp(Math.round(num('nAlong',2)), 1, 6),
 elev: clamp(num('elevDeck',4.2), 1, 12),
 dnStep: clamp(num('dnStep',1.5), 0.5, 4),
-scStep: clamp(num('scStep',3),  1, 6),
+scCount: clamp(Math.round(num('scCount',3)), 1, 12),
 deck: clamp(num('deckT',8), 4, 25)/1000
 };
+/* второстепенные задаются количеством в ячейке (на пролёт главной балки),
+   шаг получается делением пролёта главных балок на это число */
+p.scStep = p.span / p.scCount;
 const sec = (pre)=>({
 hw: clamp(num(pre+'Hw',300), 80, 2000)/1000,
 bf: clamp(num(pre+'Bf',260), 80, 1200)/1000,
@@ -609,10 +612,14 @@ function clearModel(){
 model.traverse(o=>{ if(o.geometry && o.geometry.dispose && !geoCache.has(o.geometry)) o.geometry.dispose(); });
 while(model.children.length) model.remove(model.children[0]);
 }
-function linePos(a, b, step){
-const r = [a];
-for(let x=a+step; x < b-0.05; x+=step) r.push(x);
-r.push(b); return r;
+/* Раскладка балок настила в ячейке: k = ⌈L/l⌉ балок, крайние — с привязкой
+   b = (L − (k−1)·l)/2 от начала ячейки (см. subjects/procedure/deck-normal-type.html) */
+function cellLinePos(a, len, step){
+const k = Math.max(1, Math.ceil(len/step - 1e-9));
+const b = (len - (k-1)*step)/2;
+const r = [];
+for(let i=0;i<k;i++) r.push(a + b + i*step);
+return r;
 }
 function build(){
 resetPickState();
@@ -808,8 +815,19 @@ const elBase = newPickElement('База колонны');
  }
 }
 let mGir = 0, nGir = 0;
-const posX = linePos(-LT/2, LT/2, complex ? p.scStep : p.dnStep);
-const posZ = linePos(z0, zMax, p.dnStep);
+/* второстепенные — в каждой ячейке (пролёте главной балки): первая от начала
+   ячейки на полшага, дальше с шагом «пролёт / число в ячейке» */
+const scPos = [];
+for(let j=0;j<nX;j++)
+for(let k=0;k<p.scCount;k++) scPos.push(xs[j] + (k+0.5)*p.scStep);
+/* балки настила — отдельно в каждой ячейке: в нормальной клетке вдоль пролёта
+   главной балки (X), в усложнённой — вдоль шага главных балок (Z) */
+const dnXByCell = [];
+for(let j=0;j<nX;j++) dnXByCell.push(cellLinePos(xs[j], L, p.dnStep));
+const dnZByCell = [];
+for(let i=0;i<ng-1;i++) dnZByCell.push(cellLinePos(z0 + i*sg, sg, p.dnStep));
+const dnXPos = [].concat(...dnXByCell);
+const posX = complex ? scPos : dnXPos;
 const girLen = (p.joint === 'top') ? L : L - 2*colHX;
 const sideJoint = !topJoint;
 /* Отправочный элемент главной балки — тело и торцевые опорные пластины (рёбра), выступающие
@@ -917,26 +935,37 @@ mGir += 2*nRow*boltMass(jBolt.d, 2*endRibT);
 }
 let mDN = 0, nDN = 0, mSec = 0, nSec = 0;
 if(complex){
-const secLen = zMax - z0;
-for(const x of posX){
+/* второстепенные балки — отдельно в каждой ячейке: вдоль Z между соседними
+   главными балками (пролёт равен шагу главных), вдоль X — по scPos */
+const secLen = sg;
+for(let i=0;i<ng-1;i++){
+const zStart = z0 + i*sg;
+for(const x of scPos){
 const m = beam(p.sc, MAT.sec, secLen);
-m.position.set(x, secTop - Hsc, z0);
+m.position.set(x, secTop - Hsc, zStart);
 gSec.add(attachPick(newPickElement('Второстепенная балка'), m)); nSec++;
 }
+}
 mSec = nSec * secLen * p.sc.m;
-for(const z of posZ){
-const m = beam(p.dn, MAT.dn, LT);
+/* балки настила — по ячейкам: в каждой ячейке вдоль X (пролёт L), ряды — по Z
+   с шагом l_н и привязкой крайних b = (B − (k−1)·l_н)/2 */
+for(let j=0;j<nX;j++){
+for(let i=0;i<ng-1;i++){
+for(const z of dnZByCell[i]){
+const m = beam(p.dn, MAT.dn, L);
 m.rotation.y = Math.PI/2;
-m.position.set(-LT/2, dnTop - Hdn, z);
+m.position.set(xs[j], dnTop - Hdn, z);
 gDN.add(attachPick(newPickElement('Балка настила'), m)); nDN++;
 }
-mDN = nDN * LT * p.dn.m;
+}
+}
+mDN = nDN * L * p.dn.m;
 }else if(p.jointDN === 'side'){
 const segLen = sg - p.gir.B;
 if(segLen >= 0.05){
 for(let i=0;i<ng-1;i++){
 const a = z0 + i*sg + p.gir.B/2;
-for(const x of posX){
+for(const x of dnXPos){
 const m = beam(p.dn, MAT.dn, segLen);
 m.position.set(x, dnTop - Hdn, a);
 gDN.add(attachPick(newPickElement('Балка настила'), m)); nDN++;
@@ -945,30 +974,36 @@ gDN.add(attachPick(newPickElement('Балка настила'), m)); nDN++;
 mDN = nDN * segLen * p.dn.m;
 }else warns.push('Между поясками главных балок нет места балкам настила — увеличьте шаг главных балок.');
 }else{
-const fullLen = zMax - z0;
-for(const x of posX){
-const m = beam(p.dn, MAT.dn, fullLen);
-m.position.set(x, dnTop - Hdn, z0);
+/* опирание сверху — балки настила также отдельно в каждой ячейке */
+for(let i=0;i<ng-1;i++){
+const zStart = z0 + i*sg;
+for(const x of dnXPos){
+const m = beam(p.dn, MAT.dn, sg);
+m.position.set(x, dnTop - Hdn, zStart);
 gDN.add(attachPick(newPickElement('Балка настила'), m)); nDN++;
 }
-mDN = nDN * fullLen * p.dn.m;
+}
+mDN = nDN * sg * p.dn.m;
 }
 let mDeck = 0, nPanel = 0;
 if(complex){
-for(let k=0;k<posZ.length-1;k++){
-const d = posZ[k+1] - posZ[k] - PGAP;
+/* стыки листов — по осям балок настила (включая привязки крайних в ячейках) */
+const seamsZ = [z0].concat(...dnZByCell, [zMax]);
+for(let k=0;k<seamsZ.length-1;k++){
+const d = seamsZ[k+1] - seamsZ[k] - PGAP;
 if(d <= 0.05) continue;
 const pnl = box(LT, td, d, MAT.deck);
-pnl.position.set(0, p.elev - td/2, (posZ[k]+posZ[k+1])/2);
+pnl.position.set(0, p.elev - td/2, (seamsZ[k]+seamsZ[k+1])/2);
 gDeck.add(attachPick(newPickElement('Лист настила'), pnl)); nPanel++; mDeck += LT * d * td * RHO;
 }
 }else{
 const deckW = zMax - z0;
-for(let k=0;k<posX.length-1;k++){
-const w = posX[k+1] - posX[k] - PGAP;
+const seamsX = [xs[0]].concat(...dnXByCell, [xs[nX]]);
+for(let k=0;k<seamsX.length-1;k++){
+const w = seamsX[k+1] - seamsX[k] - PGAP;
 if(w <= 0.05) continue;
 const pnl = box(w, td, deckW, MAT.deck);
-pnl.position.set((posX[k]+posX[k+1])/2, p.elev - td/2, 0);
+pnl.position.set((seamsX[k]+seamsX[k+1])/2, p.elev - td/2, 0);
 gDeck.add(attachPick(newPickElement('Лист настила'), pnl)); nPanel++; mDeck += w * deckW * td * RHO;
 }
 }
