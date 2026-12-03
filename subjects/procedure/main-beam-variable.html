@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.3. Балка переменного сечения — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.3. Балка переменного сечения</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.3. Конструирование балки переменного сечения</h1>
+  <p class="page-sub">Уменьшение ширины поясов на приопорных участках в соответствии с эпюрой изгибающих моментов</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p class="method-text">Изгибающий момент в середине пролёта самый большой (Рис. 1), а на участках над колоннами стримится к нулю, поэтому делать его одинаково толстым по всей длина как бы неразумно, пустая трата металла. Но понятное дело что делать такие балки сложнее, много лишних заморочек, так что если балка не особо длинная и не особо толстая, то обходятся без этого. А если всё же выгода заметно перевешивает запорочки, то занимаются этим делом (Рис. 2).</p> 
+
+    <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/M_grafik.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Изгибающий момент
+    </figcaption>
+  </figure>
+
+  <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/variable_wall.jpeg" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 2</span>
+      Балка с равномерно изменяющейся высотой стенки
+    </figcaption>
+  </figure>
+
+    <p>Изменять можно всякие разные размеры сечения и самым разным способом. В этой курсовоц работе предлагается использовать переменную шинину полок. Над колоннами полки будут узкими, в центре широкими, плюс плавный переход (Рис. 3).  Пояса в месте изменения сечения соединяются сварным стыком.</p>
+
+    <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/variable_floor.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 3</span>
+      Балка с двумя разными ширинами полок и переходим между ними
+    </figcaption>
+  </figure>
+
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Место изменения сечения</span>
+        <p>Оптимальное расстояние от опоры, обеспечивающее минимальную металлоёмкость:</p>
+        $$l_1 = \frac{L}{6}$$
+      </li>
+      <li>
+        <span class="step-title">Изгибающий момент в месте изменения сечения</span>
+        $$M_1(x) = q_{\text{г.б.}}^{*} \left( \frac{L}{2}\,x - \frac{x^2}{2} \right)$$
+        <p>Вычисляется при $x = l_1$.</p>
+      </li>
+      <li>
+        <span class="step-title">Требуемый момент сопротивления уменьшенного сечения</span>
+        <p>Из условия прочности сварного стыкового шва — по расчётному сопротивлению сварного соединения:</p>
+        $$\sigma = \frac{M_1}{W_{x,1}} \le R_{wy} \cdot \gamma_c \qquad\Rightarrow\qquad W_{x,1} \ge \frac{M_1}{R_{wy} \cdot \gamma_c}$$
+        <p>где $R_{wy} = 0{,}85 \cdot R_y$.</p>
+      </li>
+      <li>
+        <span class="step-title">Ширина уменьшенного пояса</span>
+        <p>Из выражения момента сопротивления составного сечения:</p>
+        $$W_{x,1} = \frac{h_w^3 \cdot t_w}{6\,h} + b_{f,1} \left( \frac{h_f^2}{h}\,t_f + \frac{t_f^3}{3\,h} \right)$$
+        $$b_{f,1} = \frac{W_{x,1} - \dfrac{h_w^3 \cdot t_w}{6\,h}}{\dfrac{h_f^2}{h}\,t_f + \dfrac{t_f^3}{3\,h}}$$
+      </li>
+      <li>
+        <span class="step-title">Конструктивные требования</span>
+        <div class="cond cond-ok">$$b_{f,1} \ge 180 \ \text{мм}; \qquad b_{f,1} \ge \frac{h}{10}$$</div>
+        <p>Если по конструктивному минимуму ширина уменьшенного пояса получается не меньше принятой $b_f$, сечение по длине балки не изменяется.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="main-beam-checks.html"><span><span class="dir">Назад</span>2.2. Проверочный расчёт</span></a>
+    <a href="main-beam-stability.html" class="next"><span><span class="dir">Далее</span>2.4. Общая устойчивость</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.3. Балка переменного сечения</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт сварных соединений — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>

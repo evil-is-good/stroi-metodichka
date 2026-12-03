@@ -78,7 +78,7 @@
           </a>
           <a class="course-menu__item" data-path="subjects/procedure/main-beam-reduced-stress.html">
             <span class="course-menu__item-num">2.5</span>
-            <span class="course-menu__item-text"><b>Приведённые напряжения</b></span>
+            <span class="course-menu__item-text"><b>Эквивалентные напряжения</b></span>
           </a>
           <a class="course-menu__item" data-path="subjects/procedure/main-beam-web-stability.html">
             <span class="course-menu__item-num">2.6</span>
