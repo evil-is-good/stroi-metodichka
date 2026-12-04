@@ -107,9 +107,19 @@
       </li>
       <li>
         <span class="step-title">Требуемый момент сопротивления уменьшенного сечения</span>
-        <p>Из условия прочности сварного стыкового шва — по расчётному сопротивлению сварного соединения:</p>
+        <p>Так как элементы разного сечения приварены друг к другу стык в стык (Рис. 5), то расчет будет именно по сварному шву.</p>
+        <figure class="guide-figure">
+    <div class="guide-figure__media">
+      <img src="../../images/straight_seam.jpeg" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 5</span>
+      Два листа приварены стык в стык
+    </figcaption>
+  </figure>
+  <p>Из условия прочности сварного стыкового шва, по расчётному сопротивлению сварного соединения:</p>
         $$\sigma = \frac{M_1}{W_{x,1}} \le R_{wy} \cdot \gamma_c \qquad\Rightarrow\qquad W_{x,1} \ge \frac{M_1}{R_{wy} \cdot \gamma_c}$$
-        <!-- <p>где $R_{wy} = 0{,}85 \cdot R_y$.</p> -->
+        <p class="vars">где $R_{wy} = 0{,}85 \cdot R_y$, СП 16.13330.2017 п.6.4 табл 4, если нет дополнительного неразрушающего контроля сварного шва.</p>
       </li>
       <li>
         <span class="step-title">Ширина уменьшенного пояса</span>
