@@ -1894,6 +1894,22 @@ canvas {
   color: var(--ink, #1b232e);
 }
 
+/* ---- Иллюстрации guide-figure ---- */
+.guide-figure__media {
+  text-align: center;
+}
+
+.guide-figure__media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.guide-figure__caption {
+  text-align: center;
+}
+
 /* ---- Адаптация ---- */
 @media (max-width: 600px) {
   .toc-item {
