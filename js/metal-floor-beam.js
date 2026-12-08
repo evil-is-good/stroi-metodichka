@@ -26,6 +26,7 @@ function initFloorBeam() {
   // ============================================================
   const els = {
     steelGrade: document.getElementById('steelGrade'),
+    elasticModulus: document.getElementById('elasticModulus'),
     l: document.getElementById('l'),
     lUnit: document.getElementById('lUnit'),
     a: document.getElementById('a'),
@@ -71,7 +72,11 @@ function initFloorBeam() {
   };
 
   // ---- Константы ----
-  const E = STEEL_CONSTANTS.E;   // модуль упругости, Па
+  const defaultE = STEEL_CONSTANTS.E; // модуль упругости по умолчанию, Па
+  function getE() {
+    const value = parseFloat(els.elasticModulus.value);
+    return (isFinite(value) && value > 0 ? Math.min(value, 1000) : defaultE / 1e9) * 1e9;
+  }
   const RHO = 7850;              // плотность стали, кг/м³
   const G = 10;                  // ускорение свободного падения, м/с²
   const GAMMA_M = 1.025;         // коэффициент надёжности по материалу для проката (табл. 3 СП 16.13330.2017)
@@ -265,7 +270,7 @@ function initFloorBeam() {
     const Qmax = qTot * load.l / 2;                                          // Н
     const sigma = Mmax / (C1 * p.Wx * 1e-6);                                 // Па
     const tau = Qmax * p.Sx * 1e-6 / (p.Ix * 1e-8 * p.tw * 1e-3);            // Па
-    const fMax = 5 * qnTot * Math.pow(load.l, 4) / (384 * E * p.Ix * 1e-8);  // м
+    const fMax = 5 * qnTot * Math.pow(load.l, 4) / (384 * getE() * p.Ix * 1e-8);  // м
 
     const n0 = deflRatioLimit(load.l);
     const okSigma = sigma <= RyC;
@@ -438,7 +443,7 @@ function initFloorBeam() {
   // Привязка событий
   // ============================================================
   ['input', 'change'].forEach(ev => {
-    [els.l, els.a, els.tDeck, els.qn, els.q, els.qnLin, els.qLin, els.gammaF, els.gammaC].forEach(el => {
+     [els.l, els.a, els.tDeck, els.qn, els.q, els.qnLin, els.qLin, els.gammaF, els.gammaC, els.elasticModulus].forEach(el => {
       if (el) el.addEventListener(ev, update);
     });
   });

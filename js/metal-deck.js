@@ -25,6 +25,7 @@ function initDeck() {
   // ============================================================
   const els = {
     steelGrade: document.getElementById('steelGrade'),
+    elasticModulus: document.getElementById('elasticModulus'),
     steelNote: document.getElementById('steelNote'),
     l: document.getElementById('l'),
     lUnit: document.getElementById('lUnit'),
@@ -55,8 +56,12 @@ function initDeck() {
   };
 
   // ---- Константы стали ----
-  const E = STEEL_CONSTANTS.E;
+  const defaultE = STEEL_CONSTANTS.E;
   const NU = STEEL_CONSTANTS.NU;
+  function getE() {
+    const value = parseFloat(els.elasticModulus.value);
+    return (isFinite(value) && value > 0 ? value : defaultE / 1e9) * 1e9;
+  }
 
   // ============================================================
   // Конвертация единиц
@@ -218,6 +223,7 @@ function initDeck() {
   function draw(ctx, W, H, l, h, q, ky) {
     ctx.clearRect(0, 0, W, H);
 
+    const E = getE();
     const D = E * Math.pow(h, 3) / (12 * (1 - NU * NU));
     const u = findU(E, h, l, q, NU);
     const S = 4 * u * u * D / (l * l);
@@ -343,11 +349,13 @@ function initDeck() {
     const props = getSteelProps(grade, hMm);
     const s = STEELS[grade];
 
+    const E = getE();
+    const eText = (E / 1e9).toLocaleString('ru-RU', {maximumFractionDigits: 3});
     if (props) {
-      els.steelNote.innerHTML = 'E = 2.06 &#183 10<sup>11</sup> Па, ν = 0.3 (сталь ' + s.name +
+      els.steelNote.innerHTML = 'E = ' + eText + ' ГПа, ν = 0.3 (сталь ' + s.name +
         ', R<sub>y</sub> = ' + (props.Ry1 || props.Ry2) + ' МПа) СП 16.13330.2017 Таб.В.3';
     } else {
-      els.steelNote.innerHTML = 'E = 2.06 &#183 10<sup>11</sup> Па, ν = 0.3 (сталь ' + s.name + ')';
+      els.steelNote.innerHTML = 'E = ' + eText + ' ГПа, ν = 0.3 (сталь ' + s.name + ')';
     }
     if (window.renderMathInElement) {
       renderMathInElement(els.steelNote, {
@@ -416,7 +424,7 @@ function initDeck() {
     // Вычисление: l/h ≈ (4*n0/15) * (1 + 72*E / ((1-ν²) * n0⁴ * q))
     const term1 = (4 * n0) / 15;
     const denom = (1 - NU * NU) * Math.pow(n0, 4) * q;
-    const term2 = denom > 0 ? (72 * E) / denom : 0;
+    const term2 = denom > 0 ? (72 * getE()) / denom : 0;
     const lhRatio = term1 * (1 + term2);
     const hOptMm = lMm / lhRatio;
 
@@ -439,7 +447,7 @@ function initDeck() {
   // Привязка событий
   // ============================================================
   ['input', 'change'].forEach(ev => {
-    [els.l, els.h, els.q, els.ky, els.deflRatio].forEach(el => el.addEventListener(ev, update));
+    [els.l, els.h, els.q, els.ky, els.deflRatio, els.elasticModulus].forEach(el => el.addEventListener(ev, update));
   });
   els.q.addEventListener('input', updateApproxFormula);
   els.q.addEventListener('change', updateApproxFormula);
@@ -447,6 +455,10 @@ function initDeck() {
   [els.lUnit, els.hUnit, els.qUnit].forEach(el => el.addEventListener('change', () => { update(); updateApproxFormula(); }));
   [els.rWUnit, els.rMUnit, els.rSUnit, els.rSMUnit, els.rS1Unit, els.rS2Unit].forEach(el => el.addEventListener('change', update));
   els.deflRatio.addEventListener('change', updateApproxFormula);
+  ['input', 'change'].forEach(ev => els.elasticModulus.addEventListener(ev, () => {
+    updateSteelNote();
+    updateApproxFormula();
+  }));
 
   els.steelGrade.addEventListener('change', () => {
     updateSteelNote();

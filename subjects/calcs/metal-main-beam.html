@@ -3,11 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CZKCSQV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>Расчёт напряжений в двутавре — СтройМетодичка</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/course-menu.css?v=6">
 <link rel="stylesheet" href="../../css/metal-main-beam.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -34,6 +41,8 @@
   </div>
 </header>
 
+<header class="course-menu" data-course-menu></header>
+
 <div class="wrap">
   <a class="back-link" href="metal-beam-cell.html">← Назад к балочной клетке</a>
   <h1 class="page-title">Расчёт напряжений в двутавре</h1>
@@ -56,6 +65,9 @@
           <option value="C550">С550</option><option value="C590">С590</option>
           <option value="C690">С690</option>
         </select>
+      </label>
+      <label class="field">Модуль упругости стали E, ГПа
+        <input type="number" id="elasticModulus" value="206" step="1" min="1" max="1000">
       </label>
       <div class="field">
         <span class="note" id="steelNote" style="margin-top:0"></span>
@@ -335,5 +347,6 @@
 
 <script src="../../js/steels.js"></script>
 <script src="../../js/metal-main-beam.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
 </body>
 </html>

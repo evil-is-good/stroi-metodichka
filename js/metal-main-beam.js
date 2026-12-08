@@ -40,7 +40,7 @@ function init(){
   const siteSteels=(window.STEELS&&typeof window.STEELS==='object')?window.STEELS:null;
   const siteProps=(typeof window.getSteelProps==='function')?window.getSteelProps:null;
 
-  const DEFAULTS={h:300,b:150,s:8,t:12,L:6,q:20,steel:'C345',sw:false,xFrac:.5,comp:'sigma',dims:true};
+  const DEFAULTS={h:300,b:150,s:8,t:12,L:6,q:20,steel:'C345',E:206,sw:false,xFrac:.5,comp:'sigma',dims:true};
   const state=Object.assign({},DEFAULTS,{probeY:-137.5,probeX:0});
 
   /* ---- форматирование ---- */
@@ -148,7 +148,7 @@ function init(){
 
   /* ---- DOM ---- */
   const els={};
-  ['steel','steelNote','sw','gNote','valNote','sketch','skH','skB','skS','skT','skNote',
+  ['steel','elasticModulus','steelNote','sw','gNote','valNote','sketch','skH','skB','skS','skT','skNote',
    'rM','rMUnit','rQ','rQUnit','rSig','rSigUnit','rTau','rTauUnit','rEq','rEqUnit',
    'resEq','rMx','rQx','rI','rW','rS','rA','rMass','condBox','condTitle','condText','utilFill','condNote',
    'xSlider','xVal','btnMid','btnSup','btnDims','btnPng','btnReport','btnReset',
@@ -589,7 +589,7 @@ function init(){
   function redrawStatic(){LAYOUT=computeLayout();drawHeat();drawSig();drawTau();drawBar();drawOverlay();}
   function updateSteelNote(){
     const Ry=getRy();
-    els.steelNote.innerHTML='E = 2.06·10<sup>11</sup> Па, ν = 0.3 (сталь '+steelName(state.steel)+
+    els.steelNote.innerHTML='E = '+fmt(state.E,3)+' ГПа, ν = 0.3 (сталь '+steelName(state.steel)+
       ', R<sub>y</sub> = '+Ry+' МПа) · СП 16.13330.2017, табл. В.3';
   }
   function updateAll(){
@@ -671,6 +671,11 @@ function init(){
   });
   [els.rMUnit,els.rQUnit,els.rSigUnit,els.rTauUnit,els.rEqUnit].forEach(el=>el.addEventListener('change',scheduleUpdate));
   els.steel.addEventListener('change',()=>{state.steel=els.steel.value;scheduleUpdate();});
+  els.elasticModulus.addEventListener('input',()=>{
+    const value=parseFloat(els.elasticModulus.value);
+    state.E=isFinite(value)&&value>0?Math.min(value,1000):DEFAULTS.E;
+    scheduleUpdate();
+  });
   els.sw.addEventListener('change',()=>{state.sw=els.sw.checked;scheduleUpdate();});
   els.xSlider.addEventListener('input',()=>{state.xFrac=els.xSlider.value/1000;scheduleUpdate();});
   els.btnMid.addEventListener('click',()=>{state.xFrac=.5;els.xSlider.value=500;scheduleUpdate();});
@@ -691,6 +696,7 @@ function init(){
     els.rSigUnit.value=els.rTauUnit.value=els.rEqUnit.value='МПа';
     FLD.forEach(syncAttrs);writeInputs();
     els.steel.value='C345';els.sw.checked=false;els.xSlider.value=500;
+    els.elasticModulus.value=DEFAULTS.E;
     document.querySelectorAll('#compTabs .tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.comp==='sigma'));
     els.btnDims.classList.add('active');
     els.btnDims.setAttribute('aria-pressed','true');
@@ -713,7 +719,7 @@ function init(){
       '  h = '+trim(state.h)+' мм · b = '+trim(state.b)+' мм · s = '+trim(state.s)+' мм · t = '+trim(state.t)+' мм',
       '  hw = '+trim(state.h-2*state.t)+' мм · l = '+fmt(state.L,2)+' м · q = '+fmt(state.q,1)+' кН/м'+
         (state.sw?' + собств. вес '+fmt(M.g,2)+' кН/м':''),
-      '  Сталь '+steelName(state.steel)+' · Ry = '+Ry+' МПа (СП 16.13330.2017, табл. В.3)','',
+      '  Сталь '+steelName(state.steel)+' · E = '+fmt(state.E,3)+' ГПа · Ry = '+Ry+' МПа (СП 16.13330.2017, табл. В.3)','',
       'ГЕОМЕТРИЧЕСКИЕ ХАРАКТЕРИСТИКИ',
       '  A = '+fmt(M.A/100,2)+' см² · масса '+fmt(M.A*.00785,1)+' кг/м',
       '  Ix = '+fmt(M.I/1e4,0)+' см⁴ · Wx = '+fmt(M.W/1e3,1)+' см³ · Sx = '+fmt(M.Smax/1e3,1)+' см³','',
