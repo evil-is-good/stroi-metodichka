@@ -1,5 +1,13 @@
 "use strict";
 
+// Resolve from the script URL so search also works on nested pages and subpaths.
+{
+  const searchScript = document.createElement('script');
+  searchScript.src = new URL('search.js', document.currentScript.src).href;
+  searchScript.defer = true;
+  document.head.append(searchScript);
+}
+
 // ============================================================
 // Навигация и анимации для сайта методических укаданий
 // ============================================================
