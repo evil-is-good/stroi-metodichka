@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CZKCSQV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>2.7. Расчёт ребра жёсткости — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.7. Ребро жёсткости</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.7. Расчёт ребра жёсткости</h1>
+  <p class="page-sub">Определение размеров поперечного ребра и проверка его устойчивости как условной стойки</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>В <a href="main-beam-web-stability.html">п. 2.6</a> мы раскидали ребра жесткости по балке, что бы стенка не теряла устойчивость. Но знаете что? Ребра жесткости сами могут потерять устойчивость! Балка настила давит на верхний пояс, а под поясом стоят на ребре две стальные полосы, по одной с каждой стороны стенки (Рис. 2). Получается маленькая тонкая колонна высотой в стенку балки. Значит ли это что ребру жесткости нужны свои ребра жесткости? Возможно. Но не в этот раз. Сейчас просто подберем расмеры полосы ребра и проверим, не выгнется ли она под нагрузкой.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <img src="../../images/stiffening_ribs.png" alt="Поперечные рёбра между поясами главной балки" loading="lazy">
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Для расчёта берём ребро в пролёте, в месте передачи нагрузки. Опорное ребро у колонны считаем отдельно в п. 2.8.</figcaption>
+    </figure>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <img src="../../images/rebro.png" alt="Поперечные рёбра между поясами главной балки" loading="lazy">
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 2</span> Вид на ребра с торца.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Подбираем две одинаковые полосы</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Ширина ребра</span>
+        <p>Измеряем выступ $b_r$ от грани стенки до края <strong>одной</strong> полосы. По п. 8.5.9 СП 16.13330.2017 для парного ребра при $h_w$ в миллиметрах:</p>
+        $$b_r \ge \frac{h_w}{30}+25\ \text{мм}$$
+        <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <img src="../../images/torec.png" alt="Поперечные рёбра между поясами главной балки" loading="lazy">
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 3</span> Вид на ребра вообще с торца.</figcaption>
+    </figure>
+      </li>
+      <li>
+        <span class="step-title">Толщина ребра</span>
+        <p>Широкая тонкая полоса сама может выпучиться. Поэтому в том же п. 8.5.9 толщина зависит от ширины. Подставляем уже принятые $b_r$:</p>
+        $$t_r\ge 2 b_r\sqrt{\frac{R_y}{E}}$$
+        <p> Берем подходящую по размеру полосу из <a href="../norms/gost_103-76.html">сортамента полосовой стали</a> не забывая что округлять мы можем только в большую сторону.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Проверяем ребро как сжатую стойку</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Какая сила сжимает стойку?</span>
+        <p>Берём расчётную нагрузку от балки настила на пояс из п. 2.1</p>
+           $$N = g_{б.н.,n} \cdot \gamma_f \cdot B$$. 
+      </li>
+      <li>
+        <span class="step-title">Что входит в сечение стойки?</span>
+        <p>Мысленно разрежьте балку горизонтально на половине высоты. Увидите крест: поперёк идут две полосы ребра, вдоль балки — стенка. Стенка приварена к полосам и сжимается вместе с ними, но брать в расчёт весь отсек было бы слишком щедро. По <a href="../../s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe.html#P025E">п. 8.5.10 СП</a> от каждой грани ребра отмеряем вдоль стенки:</p>
+        $$c = 0{,}65 \cdot t_w \cdot \sqrt{\frac{E}{R_y}}$$
+        <figure class="guide-figure">
+          <div class="guide-figure__media">
+            <svg viewBox="0 0 480 200" width="100%" role="img" aria-label="Горизонтальное сечение: полоса стенки вдоль оси x и два выступа ребра вдоль оси y">
+              <rect x="60" y="94" width="360" height="12" fill="#71869a"/>
+              <g fill="#d68847"><rect x="232" y="35" width="16" height="59"/><rect x="232" y="106" width="16" height="59"/></g>
+              <path d="M40 100H440 M240 16V182" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+              <g fill="currentColor" font-size="16"><text x="445" y="105">x</text><text x="248" y="20">y</text><text x="130" y="85">c</text><text x="335" y="85">c</text><text x="257" y="68">bᵣ</text></g>
+            </svg>
+          </div>
+          <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 4</span> Вид сверху без пояса. Серым показана часть стенки, которая входит в расчёт, рыжим — два ребра (справа и слева от стенки). Оси проходят через центр креста.</figcaption>
+        </figure>
+        <p>Полная длина серой полосы: </p>
+        $$D=2c+t_r$$ 
+        <p>а полный размер поперёк стенки: </p>
+        $$B=2b_r+t_w$$
+        <p>Складываем площади серой полосы и двух выступов:</p>
+        $$A_{ef}=D t_w+2b_r t_r$$
+      </li>
+      <li>
+        <span class="step-title">В какую сторону стойке легче изогнуться?</span>
+        <p>Найдём моменты инерции относительно осей на рис. 4. Для $I_x$ удобно взять поперечную полосу целиком и добавить два хвостика стенки. Для $I_y$ — наоборот: взять стенку целиком и добавить два выступа ребра. Так центральный прямоугольник не посчитается дважды.</p>
+        $$I_x=\frac{t_r B^3+2c\,t_w^3}{12},\qquad I_y=\frac{t_w D^3+2b_r t_r^3}{12}$$
+        <p>Для нашей симметричной стойки расчётная длина одинакова, поэтому берём меньший момент инерции. Расчётная длина по п. 8.5.10 — высота стенки в свету $h_{ef}=h_w$, а не расстояние между рёбрами.</p>
+        $$i_{\min}=\sqrt{\frac{I_{\min}}{A_{ef}}},\qquad
+          \bar\lambda=\frac{h_{ef}}{i_{\min}}\sqrt{\frac{R_y}{E}}$$
+      </li>
+      <li>
+        <span class="step-title">Сколько выдержит стойка?</span>
+        <p>Для крестообразного сечения на рис. 4 по табл. 7 СП берём кривую <strong>b</strong>. Коэффициент устойчивости $\varphi$ ищем в <a href="../norms/sp_16_13330_d.html#table-d1">табл. Д.1 СП</a>. 
+        <p>Ну и проверяем центральное сжатие стойки по п. 7.1.3 СП:</p>
+        $$\frac{N}{\varphi A_{ef}R_y\gamma_c}\le1$$
+        <p>Если в вашем варианте получилось больше единицы, увеличьте сечение полос и пересчитайте $A_{ef}$, гибкость и $\varphi$.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="main-beam-web-stability.html"><span><span class="dir">Назад</span>2.6. Местная устойчивость стенки</span></a>
+    <a href="bearing-stiffener.html" class="next"><span><span class="dir">Далее</span>2.8. Опорное ребро</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.7. Расчёт ребра жёсткости</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт — по СП 16.13330.2017 «Стальные конструкции»; сортамент — ГОСТ 103-76*.
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>
