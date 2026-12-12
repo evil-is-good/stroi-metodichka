@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.3. Сварные швы поясов колонны — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>3.3. Швы поясов колонны</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">3.3. Расчёт сварных швов, прикрепляющих пояса к стенке колонны</h1>
+  <p class="page-sub">Подбор катета швов, воспринимающих сдвиг пояса относительно стенки при продольном изгибе стержня</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>Почему мы опять считаем сдвиг? Колонну же давят сверху, а сбоку её никто не толкает. Но идеально прямых стержней не бывает. Под сжимающей силой даже небольшой начальный прогиб возрастает, и пояса стремятся сдвинуться относительно стенки. СП предлагает посчитать этот сдвиг от условной поперечной силы. Сами швы такие же, как у главной балки: по два сплошных угловых на каждом поясе.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <svg viewBox="0 0 510 210" width="100%" role="img" aria-label="Искривлённая колонна с продольной силой N и разрез двутавра с четырьмя швами">
+          <path fill="none" stroke="currentColor" stroke-dasharray="5 4" d="M111 41v128 M262 101h205"/>
+          <path fill="none" stroke="#71869a" stroke-width="14" d="M111 43q70 59 0 123"/>
+          <path fill="#71869a" d="M286 46h156v15H286z M356 61h16v80h-16z M286 141h156v15H286z"/>
+          <path fill="#d68847" d="M343 61h13v13z M372 61h13l-13 13z M343 141h13v-13z M372 141h13l-13-13z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M111 13v22m-5-7 5 7 5-7 M111 192v-21m-5 7 5-7 5 7 M155 101h52m-7-5 7 5-7 5 M386 74l31 10"/>
+          <g fill="currentColor" font-size="16"><text x="121" y="24">N</text><text x="123" y="192">N</text><text x="172" y="93">Qfic</text><text x="423" y="90">шов</text><text x="472" y="107">x</text><text x="277" y="188">Поперечное сечение</text></g>
+        </svg>
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Прогиб сильно увеличен. $Q_{fic}$ — условное усилие для расчёта швов в плоскости стенки. Ось $x$ на разрезе перпендикулярна этой плоскости.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Какие данные понадобятся?</span>
+        <p>Берём расчётное $N$ из <a href="column-length.html">п. 3.1</a>, фактические размеры двутавра, его $I_x$ и $R_y$ из <a href="column-section.html">п. 3.2</a>. Вычисляем коэффициент устойчивости именно <strong>в плоскости стенки</strong>, как требует <a href="https://docs.cntd.ru/document/456069588/titles/7E40KF">п. 7.1.6 СП</a>:</p>
+        $$i_x=\sqrt{I_x/A_{\mathrm{к}}},\qquad \bar\lambda_x=\frac{l_{ef,x}}{i_x}\sqrt{\frac{R_y}{E}}.$$
+        <p>По типу кривой из табл. 7 и $\bar\lambda_x$ находим $\varphi_x$ в <a href="../norms/sp_16_13330_d.html#table-d1">табл. Д.1</a>. При промежуточной гибкости интерполируем. В п. 3.2 могла оказаться опаснее ось $y$. Её $\varphi_y$ сюда переносить не нужно.</p>
+      </li>
+      <li>
+        <span class="step-title">Условная поперечная сила</span>
+        <p>Пункт 7.1.6 отсылает к формуле (18) из п. 7.2.7. Оттуда и берутся числа $7{,}15\cdot10^{-6}$ и $2330$. Саму формулу применяем к нашему сплошному двутавру с найденным выше $\varphi_x$:</p>
+        $$Q_{fic}=7{,}15\cdot10^{-6}\left(2330-\frac{E}{R_y}\right)\frac{N}{\varphi_x}.$$
+        <p>$E$ и $R_y$ должны быть в одних единицах. $Q_{fic}$ получится в тех же единицах, что и $N$. Эта сила для проверки соединения пояса со стенкой, в реакции на фундамент её не добавляем.</p>
+      </li>
+      <li>
+        <span class="step-title">Погонное сдвигающее усилие</span>
+        <p>Считаем по табл. 43, как в <a href="main-beam-flange-welds.html">п. 2.9</a>. Мысленно отрезаем один пояс. Чтобы получить его статический момент, площадь этого пояса умножаем на плечо до оси $x$:</p>
+        $$T=\frac{Q_{fic}S_x}{I_x},\qquad S_x=b_{f,\mathrm{к}}t_{f,\mathrm{к}}\frac{h_{w,\mathrm{к}}+t_{f,\mathrm{к}}}{2}.$$
+        <p>Последняя формула для симметричного двутавра. В знаменателе $I_x$ всего сечения, а в числителе $S_x$ только одного пояса. При работе в Н и мм получим $T$ в Н/мм.</p>
+      </li>
+      <li>
+        <span class="step-title">Катет шва</span>
+        $$k_f\ge\frac{T}{2S_w\gamma_c}.$$
+        <p>Двойка — два шва проверяемого пояса. $S_w$ находим для стали колонны и её технологии сварки <a href="main-beam-flange-welds.html#weld-rules">по двум расчётным сечениям шва</a>. Швы крепления столика и траверс этим катетом не назначаем: у них своя нагрузка и свои толщины деталей.</p>
+      </li>
+      <li>
+        <span class="step-title">Конструктивные требования</span>
+        <p>Сверяем катет с <a href="../norms/sp_16_13330_14-1-7-8.html#table-38">табл. 38 и её примечаниями</a>. Для входа в таблицу нужна большая толщина из $t_{w,\mathrm{к}}$ и $t_{f,\mathrm{к}}$, а верхняя граница $1{,}2t_{\min}$ зависит от меньшей. Запишите принятый катет и способ сварки, а на сечении покажите все четыре шва.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="column-section.html"><span><span class="dir">Назад</span>3.2. Сечение стержня колонны</span></a>
+    <a href="column-cap.html" class="next"><span><span class="dir">Далее</span>3.4. Оголовок колонны</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>3.3. Расчёт сварных швов поясов колонны</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт сварных соединений — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.9. Сварные швы поясов главной балки — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.9. Швы поясов балки</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.9. Расчёт сварных швов, прикрепляющих пояса к стенке балки</h1>
+  <p class="page-sub">Подбор катета поясных швов, воспринимающих сдвиг пояса относительно стенки</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>Представьте, что мы положили пояс на стенку и забыли его приварить. Балка прогибается, и пояс может скользить по стенке. Чтобы из трёх листов получился один двутавр, ставим по два сплошных угловых шва на каждый пояс. Вот сейчас и подберём их катет.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <svg viewBox="0 0 500 180" width="100%" role="img" aria-label="Два угловых шва по сторонам стенки под поясом. На отрезке шва действуют продольное усилие T и вертикальное V">
+          <path fill="#71869a" d="M25 42h180v18H25z M105 60h20v74h-20z M270 42h190v18H270z M270 60h190v74H270z"/>
+          <path fill="#d68847" d="M88 60h17v17z M125 60h17l-17 17z M270 60h190v6H270z"/>
+          <path stroke="currentColor" fill="none" stroke-width="2" d="M321 18v38m-5-7 5 7 5-7 M310 87h79m-8-5 8 5-8 5 M321 94v35m-5-7 5 7 5-7 M141 75l32 27"/>
+          <g fill="currentColor" font-size="16"><text x="179" y="106">шов</text><text x="333" y="24">F</text><text x="396" y="92">T</text><text x="329" y="126">V</text><text x="39" y="161">Поперечный разрез</text><text x="316" y="161">Вид сбоку</text></g>
+        </svg>
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Рыжим показаны швы. $T$ тянет вдоль них, $V$ давит поперёк. Обе величины — силы на единицу длины соединения.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Что действует на поясные швы?</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Сдвиг вдоль балки</span>
+        <p>Берём расчётную поперечную силу $Q$ и характеристики двутавра <strong>в одном и том же сечении</strong>. Если в <a href="main-beam-variable.html">п. 2.5</a> меняли ширину поясов, проверьте оба участка. Формула для $T$ — из обозначений к <a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=153">табл. 43 СП 16.13330.2017</a>:</p>
+        $$T=\frac{|Q|S_x}{I_x},\qquad S_x=b_ft_f y_f.$$
+        <p>$S_x$ — статический момент площади <strong>одного</strong> пояса, $y_f$ — расстояние от его центра до нейтральной оси, $I_x$ — момент инерции всего двутавра. Для симметричного сечения $y_f=(h_w+t_f)/2$. Почему здесь $Q$, а не $M$? Потому что вдоль балки меняется момент, вместе с ним меняется и сила в поясе. Скорость этого изменения и даёт сдвиг на единицу длины. При $Q$ в Н и размерах в мм получится $T$ в Н/мм.</p>
+      </li>
+      <li>
+        <span class="step-title">Погонное усилие от местной нагрузки</span>
+        <p>Если нагрузка неподвижна, приложена к верхнему поясу и в этом месте есть поперечное ребро, табл. 43 (формулы (193), (194)) требует учесть только $T$. Ребро при этом рассчитываем отдельно в <a href="stiffener.html">п. 2.7</a>. А если ребра нет, груз движется или неподвижная сила приложена к нижнему поясу, пользуемся формулами (196), (197): к сдвигу добавляется вертикальная составляющая.</p>
+        $$V=\frac{F_d}{l_{ef}}.$$
+        <p>$F_d$ — расчётное давление всех балок настила (или вспомогательных балок), опирающихся в этом сечении. Если опираются две одинаковые с разных сторон — берём две реакции. Если одна — одну. $l_{ef}$ — длина распределения давления из <a href="main-beam-checks.html">п. 2.2</a> (п. 8.2.2 СП); умножать её на толщину стенки здесь не надо: ищем погонное усилие, а не напряжение. Для неподвижного груза в обозначениях табл. 43 дополнительный коэффициент $\gamma_{f1}=1$. Коэффициент $\alpha$ из той же таблицы относится к фрикционному соединению по (198); для наших сварных швов он не нужен.</p>
+      </li>
+      <li>
+        <span class="step-title">Складываем усилия и подбираем катет</span>
+        $$p=\sqrt{T^2+V^2},\qquad k_f\ge\frac{p}{2S_w\gamma_c}.$$
+        <p>Там, где давление передаётся ребром и проверяем только сдвиг, $p=T$. Если $V$ учитывается, берём $T$ рядом с той же нагрузкой, а не на далёкой опоре. Отдельно проверяем максимум $T$ по длине. Двойка в знаменателе — два шва одного пояса. Сопротивление $S_w$ и окончательный катет берём по правилам ниже. Из нескольких проверок выбираем наибольший требуемый катет для соответствующих швов.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in" id="weld-rules">
+    <h2>Два сечения шва, один катет</h2>
+    <p>Как и в <a href="deck-welds.html">п. 1.3</a>, шов может срезаться по наплавленному металлу или по границе сплавления. Посмотрите на рис. 20 к <a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=140">п. 14.1.16 СП</a>. На двух плоскостях разные сопротивления и разные расчётные толщины. Поэтому сравниваем произведения:</p>
+    $$S_f=\beta_f R_{wf},\qquad S_z=\beta_z R_{wz},\qquad S_w=\min(S_f,S_z).$$
+    <ul class="plain-list">
+      <li>$R_{wf}$ берём для выбранного сварочного материала по <a href="../norms/sp_16_13330_g.html#table-g2">табл. Г.2</a>. Формула из <a href="https://docs.cntd.ru/document/456069588/titles/7DU0KD">табл. 4 СП</a>: $R_{wf}=0{,}55R_{wun}/\gamma_{wm}$. Если взяли готовое $R_{wf}$, повторно делить на $\gamma_{wm}$ не надо.</li>
+      <li>$R_{wz}=0{,}45R_{un}$ — по той же табл. 4. Здесь уже берём нормативное временное сопротивление <a href="../norms/sp_16_13330_v.html#table-v3">стали соединяемых листов</a> (из двух — меньшее). $\beta_f$ и $\beta_z$ берём из <a href="../norms/sp_16_13330_14-1-7-8.html#table-39">табл. 39</a> для выбранного способа сварки, положения, катета и, где требуется, диаметра проволоки. Сварочный материал проверяем по <a href="../norms/sp_16_13330_14-1-7-8.html#p-14-1-8">п. 14.1.8</a>. $\gamma_c$ — по <a href="https://docs.cntd.ru/document/456069588/titles/7DQ0KD">табл. 1 СП</a> для рассматриваемого элемента и проверки.</li>
+      <li>Расчётный катет округляем вверх и сверяем с <a href="../norms/sp_16_13330_14-1-7-8.html#p-14-1-7">п. 14.1.7</a>: верхний предел для листов $1{,}2t_{\min}$, нижний — по расчёту и применимым указаниям <a href="../norms/sp_16_13330_14-1-7-8.html#table-38">табл. 38</a> с примечаниями. В таблицу входим по большей толщине $T$; отдельно проверяем условие $t_{\min}\ge0{,}6T$. Если после округления перешли в другой диапазон табл. 39, пересчитываем $S_w$.</li>
+    </ul>
+    <p>Для отдельного короткого соединения вместо погонного усилия берём силу $F$ и суммарную расчётную длину $l_w$: $F/(k_fl_w S_w\gamma_c)\le1$ при центральном приложении силы (формулы (176), (177)). Из фактической длины вычитаем 10 мм <strong>на каждый непрерывный участок</strong>. Проверяем также минимум $\max(4k_f,40\,\text{мм})$ и, для фланговых швов с передачей усилия с конца, максимум $85\beta_f k_f$ (п. 14.1.7). В расчёте поясных швов от погонного усилия по табл. 43 вычитать 10 мм из каждого миллиметра или сантиметра шва, конечно, не надо.</p>
+    <p><strong>Что пишем в конце:</strong> катет, число сплошных швов на пояс, способ сварки, положение и сварочный материал. Эти же данные пригодятся в следующих пунктах, но толщины листов и положение швов там могут быть другими.</p>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="bearing-stiffener.html"><span><span class="dir">Назад</span>2.8. Опорное ребро</span></a>
+    <a href="column-length.html" class="next"><span><span class="dir">Далее</span>3.1. Длина колонны</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.9. Расчёт сварных швов поясов балки</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт сварных соединений — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>

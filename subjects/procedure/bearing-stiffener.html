@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.8. Расчёт опорного ребра — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.8. Опорное ребро</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.8. Расчёт опорного ребра жёсткости</h1>
+  <p class="page-sub">Подбор толщины опорного ребра по смятию, проверка устойчивости опорной стойки и расчёт швов крепления к стенке</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>В <a href="stiffener.html">п. 2.7</a> мы считали ребро в пролёте. Теперь перемещаемся на самый конец балки. Здесь на ребро приходится уже вся опорная реакция $Q_{\mathrm{оп}}$ из расчёта главной балки. Возьмём один поперечный лист на торце. Он выступает ниже пояса и обработан так, чтобы опираться на столик или плиту оголовка всей нижней площадкой. Вот эту площадку и попробуем сначала смять, а затем проверим, не выгнется ли стенка вместе с ребром.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <svg viewBox="0 0 510 210" width="100%" role="img" aria-label="Торцевое ребро на опоре. Слева вид сбоку с выступом a, справа Т-образное сечение условной стойки с осью вдоль балки">
+          <path fill="#71869a" d="M92 40h144v10H92z M92 140h144v10H92z M92 50h144v90H92z M367 87h103v14H367z"/>
+          <path fill="#d68847" d="M73 40h19v130H73z M349 48h18v92h-18z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M48 171h84m-80 8 8-8m3 8 8-8m3 8 8-8m3 8 8-8m3 8 8-8 M45 150h16m-16 20h16m-8-20v20 M82 200v-19m-5 5 5-5 5 5 M333 48v92m-5-92h10m-10 92h10 M367 155h103m-103-5v10m103-10v10"/>
+          <path fill="none" stroke="currentColor" stroke-dasharray="6 4" d="M315 94h170"/>
+          <g fill="currentColor" font-size="16"><text x="30" y="165">a</text><text x="98" y="196">Qоп</text><text x="110" y="29">Балка сбоку</text><text x="321" y="29">Вид в плане</text><text x="413" y="176">c</text><text x="477" y="113">x</text><text x="309" y="83">b₀</text></g>
+        </svg>
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Слева — обработанный торец ребра на опоре, справа — горизонтальное сечение условной стойки. Стенка подходит к торцевому листу только со стороны пролёта.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Ширина опорного ребра</span>
+        <p>Полную ширину торцевого листа обозначим $b_0$, его толщину — $t_0$. Удобно начать с ширины нижнего пояса, как в примере курсовой, а затем сверить ширину каждого выступа $b_r=(b_0-t_w)/2$ с требованиями <a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=68">п. 8.5.17 СП</a> для включения стенки в расчётное сечение ($b_r\ge0{,}5b_{f,\mathrm{ниж}}$). При необходимости увеличиваем ширину. Проверьте, помещается ли лист на оголовке: эти размеры ещё понадобятся в <a href="column-cap.html">п. 3.4</a>.</p>
+      </li>
+      <li>
+        <span class="step-title">Толщина ребра из условия смятия</span>
+        $$\frac{Q_{\mathrm{оп}}}{b_0t_0}\le R\gamma_c,\qquad
+        t_0\ge\frac{Q_{\mathrm{оп}}}{b_0R\gamma_c}.$$
+        <p>$b_0t_0$ — площадь контакта, если весь торец опирается на столик. При фасках, вырезах или неполном опирании используем действительно работающую площадь. По п. 8.5.17 при выступе $a\le1{,}5t_0$ берём $R=R_p$ — сопротивление смятию обработанного торца (<a href="https://docs.cntd.ru/document/456069588/titles/7DU0KD">табл. 2 и В.6 СП</a>). При $a&gt;1{,}5t_0$ выступ уже проверяем на сжатие с $R=R_y$. То есть сначала назначаем выступ и толщину, потом сверяем их отношение и при необходимости повторяем расчёт.</p>
+      </li>
+      <li>
+        <span class="step-title">Толщина ребра из условия устойчивости как пластинки</span>
+        <p>Чтобы сам выступ не оказался слишком тонким, для поперечного ребра стенки без продольных рёбер проверяем размеры по п. 8.5.9, как в <a href="stiffener.html">п. 2.7</a>. Для двух одинаковых выступов $b_r$ берём $b_r\ge h_w/30+25\,\text{мм}$ и $t_0\ge2b_r\sqrt{R_y/E}$. Берём большую толщину из расчёта торца и этой проверки и округляем вверх по <a href="../norms/gost_103-76.html">сортаменту</a>. $R_y$ выбираем для стали и принятой толщины, $E=206\,000$ МПа для прокатной стали.</p>
+      </li>
+      <li>
+        <span class="step-title">Условная опорная стойка</span>
+        <p>Смотрим на правую половину рисунка. По п. 8.5.17 добавляем к торцевому листу полосу стенки длиной до $c=0{,}65t_w\sqrt{E/R_y}$, ограниченную фактически доступной стенкой. Ребро на торце, поэтому второй полосы здесь нет. Стойка выгибается <strong>из плоскости балки</strong>: момент инерции считаем относительно оси $x$ вдоль стенки, показанной на схеме.</p>
+        $$A_{\mathrm{ef}}=b_0t_0+ct_w,\qquad I_x=\frac{t_0 b_0^3+ct_w^3}{12}.$$
+        <p>Расчётная длина стойки по п. 8.5.17 равна $h_{ef}$ (для сварного двутавра — $h_w$). Дальше всё как с колонной: находим гибкость и по <a href="../norms/sp_16_13330_d.html#table-d1">табл. Д.1</a> определяем $\varphi$. Для этого учебного тавра используем консервативную кривую <strong>c</strong> (см. форму таврового сечения в <a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=22">табл. 7 СП</a>). Для разных сталей стенки и ребра можно консервативно использовать меньшее $R_y$ при оценке устойчивости и ограничить $c$ значением для стали стенки.</p>
+        $$i_x=\sqrt{I_x/A_{\mathrm{ef}}},\qquad \bar\lambda=\frac{h_{ef}}{i_x}\sqrt{\frac{R_y}{E}},\qquad
+        \frac{Q_{\mathrm{оп}}}{\varphi A_{\mathrm{ef}}R_y\gamma_c}\le1.$$
+      </li>
+      <li>
+        <span class="step-title">Сварные швы крепления ребра к стенке</span>
+        <p>На чертеже покажите два вертикальных шва по сторонам стенки. Для симметричной пары проверяем передачу всей $Q_{\mathrm{оп}}$ по п. 14.1.16 СП. У каждого шва от фактической длины (без вырезов под поясные швы) отнимаем 10 мм. Сам выступ под поясом в эту длину не входит. По <a href="main-beam-flange-welds.html#weld-rules">правилам расчёта угловых швов</a>:</p>
+        $$k_f\ge\frac{Q_{\mathrm{оп}}}{2l_{w,1}S_w\gamma_c}.$$
+        <p>$l_{w,1}$ — расчётная длина одного вертикального шва. Если по вашему узлу ребро передаёт реакцию через приварку к нижнему поясу (рис. 11, б СП), отдельно проверьте эти швы на опорную реакцию по п. 8.5.17. В итоге укажите $b_0$, $t_0$, высоту листа по чертежу, выступ $a$, обработку торца и размеры швов.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="stiffener.html"><span><span class="dir">Назад</span>2.7. Ребро жёсткости</span></a>
+    <a href="main-beam-flange-welds.html" class="next"><span><span class="dir">Далее</span>2.9. Швы поясов балки</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.8. Расчёт опорного ребра</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>

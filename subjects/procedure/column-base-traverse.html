@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.6. Расчёт траверсы — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>3.6. Траверса</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">3.6. Расчёт траверсы</h1>
+  <p class="page-sub">Определение высоты и толщины траверсы базы колонны с проверкой её прочности</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>Плиту уже подобрали в <a href="column-base.html">п. 3.5</a>. Теперь рассчитаем рыжие полосы на её схеме — траверсы. Они здесь стоят вертикально. На каждую приходится половина усилия от колонны, которую передают два вертикальных шва у концов её поясов. Снизу на траверсу действует отпор от своей половины плиты. Если перевернуть привычную картинку балки, получится балка на двух опорах с двумя консолями: распределённая нагрузка только направлена вверх.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <svg viewBox="0 0 520 230" width="100%" role="img" aria-label="Вид на одну траверсу: снизу отпор qтр вверх, сверху две равные силы от поясов вниз; пролёт s и два вылета e">
+          <path fill="#d68847" d="M56 85h408v65H56z"/>
+          <path fill="#71869a" d="M130 53h18v97h-18z M372 53h18v97h-18z M43 150h434v12H43z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M139 13v33m-6-7 6 7 6-7 M381 13v33m-6-7 6 7 6-7 M73 194v-26m-4 5 4-5 4 5 M135 194v-26m-4 5 4-5 4 5 M197 194v-26m-4 5 4-5 4 5 M259 194v-26m-4 5 4-5 4 5 M321 194v-26m-4 5 4-5 4 5 M383 194v-26m-4 5 4-5 4 5 M445 194v-26m-4 5 4-5 4 5 M56 206h408m-408-5v10m83-10v10m242-10v10m83-10v10"/>
+          <g fill="currentColor" font-size="16"><text x="154" y="29">Nб/4</text><text x="397" y="29">Nб/4</text><text x="217" y="113">Траверса</text><text x="472" y="187">qтр</text><text x="92" y="225">e</text><text x="254" y="225">s</text><text x="418" y="225">e</text></g>
+        </svg>
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Два пояса передают силу на одну траверсу. Между осями передачи сил — пролёт $s$, с обеих сторон — консоли $e$.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Сколько силы приходится на один вертикальный шов?</span>
+        <p>В учебной схеме прямое опирание торца стержня на плиту в расчёт не включаем: всё $N_{\mathrm{б}}$ передаётся через траверсы. Две траверсы, на каждой по два одинаковых шва, итого четыре. На один шов при симметрии приходится $N_{\mathrm{б}}/4$. Задаём катет из допустимого диапазона для соединения траверсы с поясом. Из условия (176), (177) <a href="main-beam-flange-welds.html#weld-rules">для угловых швов</a>:</p>
+        $$l_{w,\mathrm{тр}}\ge \frac{N_{\mathrm{б}}}{4k_fS_w\gamma_c}.$$
+        <p>$l_{w,\mathrm{тр}}$ — требуемая расчётная длина <strong>одного</strong> шва. Если у вас на чертеже другое количество швов, число 4 само по себе ниоткуда не возьмётся. Сначала распределите усилие по своей схеме.</p>
+      </li>
+      <li>
+        <span class="step-title">Проверка ограничения длины фланговых швов</span>
+        <p>По <a href="../norms/sp_16_13330_14-1-7-8.html#p-14-1-7">п. 14.1.7, в), г)</a> для каждого такого флангового шва проверяем $\max(4k_f,40\,\text{мм})\le l_{w,\mathrm{тр}}\le85\beta_f k_f$, если усилие передаётся с конца. Для верхнего ограничения берём именно $\beta_f$. Если требуемая длина больше предельной, просто нарастить лист нельзя: меняем катет в допустимых пределах или схему передачи усилия.</p>
+      </li>
+      <li>
+        <span class="step-title">Высота траверсы</span>
+        <p>Если один непрерывный шов занимает всю высоту листа, то $h_{\mathrm{тр}}\ge l_{w,\mathrm{тр}}+10\,\text{мм}$. Если есть скосы или вырезы, прибавляем их высоту. Округляем размер вверх, затем по чертежу заново проверяем длину каждого шва. Заодно сверяем отметки верха траверсы, чтобы она поместилась в заглублении базы и не мешала установке анкеров.</p>
+      </li>
+      <li>
+        <span class="step-title">Толщина траверсы</span>
+        <p>Берём предварительное $t_{\mathrm{тр}}$ из <a href="column-base.html">п. 3.5</a>. Толщина входит в ширину $B$, а не в длину $L$. В пределах имеющейся плиты увеличение толщины уменьшает свес $C$ и место под швы и анкеры. Поэтому подобрать толщину по прочности и проверить, что она поместилась, — два отдельных действия.</p>
+      </li>
+      <li>
+        <span class="step-title">Нагрузка и усилия в траверсе</span>
+        <p>Для траверсы по всей длине плиты берём равномерный отпор с полосы шириной $B/2$: $q_{\mathrm{тр}}=pB/2$ в Н/мм. Можно проверить себя: $q_{\mathrm{тр}}L=N_{\mathrm{б}}/2$. Расстояние между линиями передачи сил $s$ измеряем по осям поясов ($s=h_{\mathrm{к}}-t_{f,\mathrm{к}}$ для равных поясов), вылет от оси пояса до края $e=(L-s)/2$. Это не тот же размер, что $a_1$ в расчёте плиты: там мерили в свету.</p>
+        <p>Момент у опоры проще всего найти, отрезав консоль. В середине пролёта берём момент простой балки $q_{\mathrm{тр}}s^2/8$ и вычитаем консольный момент. Поперечная сила у пояса скачком меняется от одной ветви эпюры к другой. Смотрим обе стороны сечения:</p>
+        $$M_{\mathrm{оп}}=-\frac{q_{\mathrm{тр}}e^2}{2},\qquad M_{\mathrm{ср}}=\frac{q_{\mathrm{тр}}s^2}{8}+M_{\mathrm{оп}},\qquad
+        |Q|_{\max}=q_{\mathrm{тр}}\max(e,s/2).$$
+        <p>Знаки моментов здесь назначены как для эквивалентной балки с нагрузкой вниз; для проверки берём модули. Величины получены из равновесия этой балки, это расчётная модель, а не табличные коэффициенты СП.</p>
+        <figure class="guide-figure">
+          <div class="guide-figure__media">
+            <svg viewBox="0 0 510 198" width="100%" role="img" aria-label="Эпюры траверсы: момент отрицательный у опор и положительный в середине пролёта, поперечная сила скачком меняется у опор">
+              <path fill="none" stroke="currentColor" stroke-dasharray="5 4" d="M115 20v156 M395 20v156"/>
+              <path fill="none" stroke="currentColor" d="M46 63h420 M46 142h420"/>
+              <path fill="none" stroke="#ad622a" stroke-width="3" d="M55 63Q81 63 115 83 Q255 -19 395 83 Q429 63 455 63"/>
+              <path fill="none" stroke="#647b91" stroke-width="3" d="M55 142l60 20v-54l280 68v-54l60 20"/>
+              <g fill="currentColor" font-size="16"><text x="22" y="68">M</text><text x="24" y="148">Q</text><text x="223" y="26">Mср</text><text x="78" y="98">Mоп</text><text x="93" y="193">пояс</text><text x="377" y="193">пояс</text></g>
+            </svg>
+          </div>
+          <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 2</span> Эпюры для эквивалентной нагрузки вниз. В этой компоновке $M_{\mathrm{ср}}$ положителен; при больших консолях он может стать отрицательным. На концах траверсы $M=Q=0$.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <span class="step-title">Проверки прочности траверсы</span>
+        <p>Для прямоугольного листа высотой $h_{\mathrm{тр}}$ момент сопротивления $W=t_{\mathrm{тр}}h_{\mathrm{тр}}^2/6$. По п. 8.2.1 СП 16 проверяем изгиб и срез:</p>
+        $$\sigma_{\max}=\frac{|M|_{\max}}{W}\le R_y\gamma_c,\qquad
+        \tau_{\max}=\frac{3|Q|_{\max}}{2t_{\mathrm{тр}}h_{\mathrm{тр}}}\le R_s\gamma_c.$$
+        <p>$R_s=0{,}58R_y$ из <a href="https://docs.cntd.ru/document/456069588/titles/7DU0KD">табл. 2 СП</a>. Множитель $3/2$ нужен потому, что сдвиг по высоте прямоугольника распределён неравномерно: на краю $\tau=0$, а в середине он в полтора раза больше среднего.</p>
+        <p>Если проверяем совместное действие изгиба и сдвига, берём $M$ и $Q$ одного сечения и напряжения в одной точке, как требует формула (44) п. 8.2.1. При отсутствии поперечного нормального напряжения:</p>
+        $$\sigma(y)=\frac{My}{I},\qquad
+        \tau(y)=\frac{3Q}{2t_{\mathrm{тр}}h_{\mathrm{тр}}}\left(1-\frac{4y^2}{h_{\mathrm{тр}}^2}\right),\qquad
+        \sqrt{\sigma(y)^2+3\tau(y)^2}\le1{,}15R_y\gamma_c.$$
+        <p>Здесь $I=t_{\mathrm{тр}}h_{\mathrm{тр}}^3/12$, $y$ отсчитываем от середины высоты. Подставлять сюда отдельно найденные максимумы $\sigma$ и $\tau$ как напряжения в одной точке нельзя. Для прямоугольника без местного давления эта проверка не определяет размер после отдельных проверок изгиба и среза: квадрат приведённого напряжения выпуклый по $(2y/h_{\mathrm{тр}})^2$, максимум получается на краю или посередине.</p>
+        <p>Если не проходит изгиб, обычно удобнее увеличить высоту, если срез — высоту или толщину. Отдельно оцените устойчивость длинного тонкого листа и передачу сосредоточенных усилий у швов: балочная модель сама по себе их не проверяет. После изменений уточните геометрию плиты и переходите к швам в <a href="traverse-welds.html">п. 3.7</a>.</p>
+      </li>
+    </ol>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="column-base.html"><span><span class="dir">Назад</span>3.5. База колонны</span></a>
+    <a href="traverse-welds.html" class="next"><span><span class="dir">Далее</span>3.7. Швы траверсы с плитой</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>3.6. Расчёт траверсы</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>

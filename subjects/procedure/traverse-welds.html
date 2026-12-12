@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.7. Расчёт швов траверсы с плитой — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>3.7. Швы траверсы с плитой</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">3.7. Расчёт швов соединения траверсы с плитой</h1>
+  <p class="page-sub">Подбор катета сварных швов крепления траверс к опорной плите базы</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>В <a href="column-base-traverse.html">п. 3.6</a> мы приваривали траверсы к колонне вертикальными швами. Теперь нужно приварить их <strong>снизу к плите</strong>. Если смотреть сверху, снаружи траверсы видна одна длинная линия, а изнутри — только два коротких участка по концам: в середине мешает двутавр. Через эту группу на одну траверсу приходится $F=N_{\mathrm{б}}/2$ при симметрии.</p>
+    <figure class="guide-figure">
+      <div class="guide-figure__media">
+        <svg viewBox="0 0 510 208" width="100%" role="img" aria-label="Вид сверху на одну траверсу. Снаружи один длинный шов, изнутри два коротких шва у концов двутавра">
+          <rect x="51" y="46" width="411" height="123" fill="#c6d3db" stroke="#71869a" stroke-width="2"/>
+          <path fill="#d68847" d="M66 89h381v22H66z"/>
+          <path fill="#647b91" d="M157 111h14v58h-14z M342 111h14v58h-14z"/>
+          <path fill="none" stroke="#a53e29" stroke-width="6" d="M69 85h375 M69 115h86 M358 115h86"/>
+          <path fill="none" stroke="currentColor" stroke-dasharray="6 4" d="M62 100h392"/>
+          <path fill="none" stroke="currentColor" d="M69 72v-9h375v9 M69 141v9h86v-9 M358 141v9h86v-9"/>
+          <g fill="currentColor" font-size="16"><text x="202" y="30">Наружный шов</text><text x="98" y="168">l₁</text><text x="400" y="168">l₂</text><text x="174" y="192">Внутренняя сторона</text><text x="462" y="106">y=0</text></g>
+        </svg>
+      </div>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Тёмно-рыжим показаны три отдельных шва одной траверсы. Штриховая линия — середина толщины траверсы. Вторую траверсу крепим зеркально.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Порядок расчёта</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Расчётная длина трёх швов</span>
+        <p>Рисуем линии, к которым есть доступ для сварки. Наружный шов идёт почти на всю длину траверсы, два внутренних — между краями траверсы и наружными гранями поясов. Если на чертеже они занимают всю доступную длину, то геометрически это $L$ и два участка по $(L-h_{\mathrm{к}})/2$. По <a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=140">п. 14.1.16 СП</a> из каждого непрерывного участка вычитаем 10 мм:</p>
+        $$l_{\mathrm{нар}}=L-10\,\text{мм},\qquad l_1=l_2=\frac{L-h_{\mathrm{к}}}{2}-10\,\text{мм},\qquad l_w=l_{\mathrm{нар}}+l_1+l_2.$$
+        <p>Если оставили технологические отступы, сначала вычитаем их из фактической длины. Например, при $L=360$ мм и $h_{\mathrm{к}}=240$ мм получаем $350+50+50=450$ мм. Видите, почему нельзя два раза подставлять $L$? Один проход длинный, два других короткие. Если короткий шов не удовлетворяет минимуму из п. 14.1.7, рассчитывать на его полную несущую способность нельзя: измените раскладку или исключите его из расчётной группы и проверьте оставшиеся швы.</p>
+      </li>
+      <li>
+        <span class="step-title">Выбор расчётного сечения шва</span>
+        <p>Снова проверяем металл шва и границу сплавления: $S_w=\min(\beta_fR_{wf},\beta_zR_{wz})$, как в <a href="main-beam-flange-welds.html#weld-rules">п. 2.9</a>. Теперь соединяются траверса и опорная плита. Проверяем их марки стали, толщины и положение швов при сварке. Дальше показан случай одинакового катета и одинаковых коэффициентов для всех трёх участков. При разной технологии сопротивления, расчётные площади и положение центра тяжести определяем по каждому расчётному сечению группы.</p>
+      </li>
+      <li>
+        <span class="step-title">Требуемый катет шва</span>
+        <p>Сначала прикидка на центральную силу по п. 14.1.16: $k_f\ge F/(S_w\gamma_c l_w)$. Но посмотрите на рисунок: снаружи шов длиннее, поэтому центр группы смещён. Даже если вся колонна сжата центрально, её отдельное соединение с плитой может быть нагружено внецентренно.</p>
+        <p>Для симметричных концов и одинаковых катетов рассматриваем группу как три линии. Поперечные координаты $y_i$ измеряем от середины траверсы до осей швов. Через середину траверсы ($y_0=0$) в нашей балочной схеме идёт сила $F$; если её положение по принятой схеме другое, используем фактическое $y_0$. Считаем центр группы, её погонный момент инерции и момент от эксцентриситета:</p>
+        $$\bar y=\frac{\sum l_i y_i}{l_w},\qquad J=\sum l_i(y_i-\bar y)^2,\qquad M=F(y_0-\bar y).$$
+        <p>По схеме сопротивления группы моменту вне её плоскости (<a href="https://www.flamax.ru/upload/iblock/8e1/pgbdxh35dekyyl05vkliyx43vif7gdb7/SP_16.13330.2017_Stalnye_konstruktsii.pdf#page=140">п. 14.1.17 СП</a>) погонные составляющие от силы и момента здесь направлены по одной линии. Складываем их со знаками и проверяем обе стороны траверсы:</p>
+        $$p_i=\frac{F}{l_w}+\frac{M(y_i-\bar y)}{J},\qquad
+        \frac{\max_i|p_i|}{k_f S_w\gamma_c}\le1.$$
+        <p>При $y_0=\bar y$ добавка от момента равна нулю, и остаётся первая формула. Если нагрузка смещена ещё и вдоль траверсы, либо схема несимметрична, нужно учитывать оба момента по фактической геометрии группы. Если по чертежу вся группа оказалась на одной линии и $J=0$, такая линейная модель не воспринимает поперечный эксцентриситет: нужна другая схема соединения.</p>
+      </li>
+      <li>
+        <span class="step-title">Конструктивные требования</span>
+        <p>Сверяем принятый катет с <a href="../norms/sp_16_13330_14-1-7-8.html#table-38">табл. 38 СП и примечаниями</a>. Толщина $T$ для таблицы — большая из $t_{\mathrm{тр}}$ и $t_{\mathrm{пл}}$, верхний предел $1{,}2t_{\min}$ считаем по меньшей. Для каждого шва проверяем длину хотя бы $\max(4k_f,40\,\text{мм})$. Ограничение для фланговых швов из п. 14.1.7, г) относится к передаче усилия вдоль шва с конца; переносить его автоматически на длинный шов с распределённым усилием по всей длине не нужно.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Расчёт завершён</h2>
+    <p>Осталось сверить расчёт с чертежом. На плане базы покажите обе траверсы, а на разрезе — вертикальные швы из п. 3.6 и нижние швы из этого пункта. Подпишите их фактические длины, катеты, способ сварки и сварочный материал. Если на чертеже шов внезапно стал короче, чем в записке, в записку придётся вернуться.</p>
+  </div>
+
+  <nav class="pager-nav">
+    <a href="column-base-traverse.html"><span><span class="dir">Назад</span>3.6. Траверса</span></a>
+    <a href="index.html" class="next"><span><span class="dir">Далее</span>Оглавление</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>3.7. Расчёт швов траверсы с плитой</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Расчёт сварных соединений — по СП 16.13330.2017 «Стальные конструкции».
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>

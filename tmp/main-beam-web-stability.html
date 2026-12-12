@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CZKCSQV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>2.6. Местная устойчивость стенки — СтройМетодичка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">
+      <img src="../../images/logo.svg" alt="Логотип">
+      <span>СтройМетодичка</span>
+    </a>
+    <nav class="breadcrumbs">
+      <a href="../../index.html">Главная</a>
+      <span class="sep">›</span>
+      <a href="index.html">Порядок расчёта</a>
+      <span class="sep">›</span>
+      <span>2.6. Местная устойчивость стенки</span>
+    </nav>
+  </div>
+</header>
+
+<header class="course-menu" data-course-menu></header>
+
+<main class="wrap">
+  <a href="index.html" class="back-link">← К оглавлению</a>
+  <h1 class="page-title">2.6. Проверка стенки главной балки на местную устойчивость</h1>
+  <p class="page-sub">Расстановка поперечных рёбер жёсткости и проверка отсеков стенки</p>
+
+  <div class="card animate-in">
+    <h2>Постановка задачи</h2>
+    <p>Стенка высокой составной балки представляет собой тонкий высокий стальной лист, считай что фольгу. Так как при изгибе всю нагрузку берут на себя пояса, то в стенке металла не так что бы много. Поэтому её легко может всю покорёжить (Рис.1 и Рис.2).</p> 
+
+    <figure class="guide-figure"> 
+    <div class="guide-figure__media">
+      <img src="../../images/local_buckling_3.jpg" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 1</span>
+      Так помялась стенка консольной балки в эксперименте.
+    </figcaption>
+  </figure>
+
+  <figure class="guide-figure"> 
+    <div class="guide-figure__media">
+      <img src="../../images/local_buckling_2.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 2</span>
+      Тут продемострированы "волны" появившиеся в стенке изгибаемой балки при нехватки ребер жесткости.
+    </figcaption>
+  </figure>
+
+    <p>Устойчивость обеспечивают расстановкой поперечных рёбер жёсткости, разбивающих стенку на отсеки. Каждый отсек считай маленикая балка, менше размер стенки - меньше вероятность потерять ей устойчивость.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Расстановка рёбер жёсткости</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Условная гибкость стенки</span>
+        $$\lambda_w = \frac{h_w}{t_w} \sqrt{\frac{R_y}{E}}$$
+        <p>Для сварной балки расчётная высота $h_{ef}=h_w$ — расстояние в свету между поясами (п. 7.3.1 СП).</p>
+        <p>На участках упругой работы поперечные рёбра требуются по гибкости, если $\lambda_w > 3{,}2$ при отсутствии подвижной нагрузки на поясе или $\lambda_w > 2{,}2$ при её наличии (п. 8.5.9 СП). Давление закреплённой балки настила — неподвижная сосредоточенная нагрузка. </p>
+
+      </li>
+      <li>
+        <span class="step-title">Зона развития пластических деформаций</span>
+        <p>На участках пластичной работы в балках 2-го класса поперечные рёбра устанавливаются полюбому. На остальных участках требования к их расстановке такие же, как для балки 1-го класса. В том же пункте указано что рёбра должны располагаться местах приложения неподвижных сосредоточенных нагрузок. Проще говоря под каждой балкой настила точно будет по ребру.</p>
+        <figure class="guide-figure"> 
+    <div class="guide-figure__media">
+      <img src="../../images/stiffening_ribs.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 3</span>
+      Балка с поперечными ребрами жесткости.
+    </figcaption>
+  </figure>
+      </li>
+      <li>
+        <span class="step-title">Проверка фактического шага</span>
+        <p>По п. 8.5.9 шага расстановки между ребрами не должен превышать $2h_w$. Например, при $h_w=1000$ мм предельный шаг равен 2000 мм. Если соседние балки настила расположены через 3000 мм, одних рёбер под ними недостаточно: промежуточное ребро посередине даст два отсека по 1500 мм.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card animate-in">
+    <h2>Проверка отсеков стенки</h2>
+    <ol class="steps">
+      <li>
+        <h2>Участок с учётом пластических деформаций</h2>
+    <p>Так как у нас в курсовой работе типа балки 2-го класса, что значит что в центре пролёта, там где самые большие моментоы метал аж до пластических деформаций доходит, то центральный отсек считаем по п. 8.5.8. Для двоякосимметричного двутавра из одной стали при $\sigma_{loc}=0$:</p>
+    $$\frac{M}{R_y\gamma_c h_w^2 t_w\,(\alpha_f+\alpha)}\le1$$
+    <p class="vars">Здесь $\alpha_f=A_f/A_w$ — отношение площади одного пояса к площади стенки $A_w=h_w t_w$; для однородной стали коэффициент $r$ в формуле СП равен 1. $M$ в центре рамен максимальному моменту, а $Q$ там же равно нулю. По $\lambda_w$, найдите $\alpha$ в табл. 18 (нужный её кусок приведен ниже).</p> 
+    <table class="data-table">
+      <tr>
+        <td>$\lambda_w$</td>
+        <td>2.2</td>
+        <td>2.5</td>
+        <td>3.0</td>
+        <td>3.5</td>
+        <td>4.0</td>
+        <td>4.5</td>
+        <td>5.0</td>
+        <td>5.5</td>
+      </tr>
+        <tr>
+        <td>$\alpha$</td>
+        <td>0.240</td>
+        <td>0.239</td>
+        <td>0.235</td>
+        <td>0.226</td>
+        <td>0.213</td>
+        <td>0.195</td>
+        <td>0.173</td>
+        <td>0.153</td>
+    </tr> 
+  </table>
+<p>На самом деле у нас балка настила может попасть прамо на середину пролёта, тогда появяся локальные напряжения и эта формула будет давать неверные результаты. Зажмуримся и не обратим на это внимание.</p>
+      </li>
+      <li>
+        <span class="step-title">Расчётные усилия и напряжения</span>
+        <p>В отсеке расположенным рядом с опорой нет пластичеких деформаций, а значит оценка производится как для балки 1-го класса по п. 8.5.2. Найдите средние $M$ и $Q$ по площади соответствующей эпюры, делённой на длину участка $a$. При $a>h_w$ берется $a = h_w$.</p>
+        <figure class="guide-figure"> 
+    <div class="guide-figure__media">
+      <img src="../../images/end_of_beam.png" alt="Схема балочной клетки" loading="lazy">
+    </div>
+    <figcaption class="guide-figure__caption">
+      <span class="guide-figure__label">Рис. 4</span>
+      Крайний отсек
+    </figcaption>
+  </figure>
+    <p>Средний момент можно насти по следующей формуле:</p>
+    $$M_{\text{ср}} = \frac{1}{2}\left( \frac{q L a}{2} - \frac{q a^2}{2} \right)$$
+    <p>Средняя поперечная сила:</p>
+    $$Q_{\text{ср}} = \frac{1}{2}\left(q L - q a \right)$$
+        <p>Нормальные напряжения на стыке стенки и пояса:</p>
+        $$\sigma = \frac{M_{\text{ср}}}{W_x} \cdot \frac{h_w}{h}$$
+        <p>Касательные напряжения:</p>
+        $$\tau = \frac{Q_{\text{ср}}}{h_w \cdot t_w}$$
+        <p>Это формулы (78), (79) СП для симметричного двутавра: $W_x$ — упругий момент сопротивления, $h$ — полная высота балки. Сжатие принимайте со знаком «плюс». Если сила $P$ передаётся на стенку между рёбрами, возьмите $\sigma_{loc}=P/(t_w l_{ef})$ и длину распределения давления $l_{ef}$ из <a href="main-beam-checks.html">проверки на смятие в п. 2.2</a> (п. 8.2.2 СП). Если внутри отсека местного давления нет, $\sigma_{loc}=0$.</p>
+      </li>
+
+      <li>
+        <span class="step-title">Условие устойчивости отсека</span>
+        $$\eta=\frac{1}{\gamma_c}\sqrt{\left(\frac{\sigma}{\sigma_{cr}}+\frac{\sigma_{loc}}{\sigma_{cr,loc}}\right)^2+\left(\frac{\tau}{\tau_{cr}}\right)^2}\le1$$
+        <p> Напряжения $q$ и $\tau$ нашли выше, а $\sigma_{loc}$ определялся в п. 2.2. </p>
+        <p>Это условие (80) СП; $\gamma_c$ — коэффициент условий работы по табл. 1. Когда $\sigma_{loc} \ne 0 $ формула применяется при $\lambda_w\le6\sqrt{R_y/\sigma}$ (п. 8.5.3). При отсутствии давления опустите местное слагаемое и используйте $C_{cr}$ по табл. 12 (п. 8.5.4). Если требуются две проверки, запишите большее значение $\eta$.</p>
+      </li>
+
+      <li>
+        <span class="step-title">Критические нормальные напряжения</span>
+        $$\sigma_{cr} = C_{cr} \frac{ R_y}{\lambda_w^2}$$
+        <p>Тут нужно найти $C_{cr}$ и в СП, по этому поводу, какой-то бред написан. В 8.5.4 указано что если $\sigma_{loc} = 0 $, то он определяется по таблице 12, в 8.5.5 сказано что если $a/h_w>0.8$, то по таблице 16. Как буд-то бы эти два условия исключают друг друга. Ну что поделать, СП и ГОСТы на удивления слабо формализованы и не всегда дают четкие указания. Короче вот вам таблица 12:  </p>
+        <table class="data-table">
+          <tr>
+            <td>$\delta$</td>
+            <td>$\le$0.8</td>
+            <td>1</td>
+            <td>2</td>
+            <td>4</td>
+            <td>6</td>
+            <td>10</td>
+            <td>$\ge$30</td>
+          </tr>
+            <tr>
+            <td>$C_{cr}$</td>
+            <td>30.0</td>
+            <td>31.5</td>
+            <td>33.3</td>
+            <td>34.6</td>
+            <td>34.8</td>
+            <td>35.1</td>
+            <td>35.5  </td>
+          </tr> 
+        </table>
+    <p class="vars">где $\delta = \beta \frac{b_f}{h_w}\left(\frac{t_f}{t_w}\right)^3$. По табл. 13 для балки перекрытия без непрерывного опирания плит $\beta=0{,}8$.</p>
+    <p>А вот таблица 16:  </p>
+        <table class="data-table">
+          <tr>
+            <td>$a/h_w$</td>
+            <td>0.9</td>
+            <td>1.0</td>
+            <td>1.2</td>
+            <td>1.4</td>
+            <td>1.6</td>
+            <td>1.8</td>
+            <td>$\ge$2.0</td>
+          </tr>
+            <tr>
+            <td>$C_{cr}$</td>
+            <td>37.0</td>
+            <td>39.2</td>
+            <td>45.2</td>
+            <td>52.8</td>
+            <td>62.0</td>
+            <td>72.6</td>
+            <td>84.7</td>
+          </tr> 
+        </table>
+       
+        <p>Сами в общем решайте какой воспользоваться.</p>
+      </li>
+      <li>
+        <span class="step-title">Критические касательные напряжения</span>
+        $$\tau_{cr} = 10.3 \left( 1 + \frac{0.76}{\mu^2} \right) \frac{R_s}{\bar\lambda_d^2}$$
+        <p class="vars">где $R_s$ — расчётное сопротивление стали стенки сдвигу,  $\mu$ - отношение большей стороны отсека стенки к меньшей.</p> 
+        $$\bar{\lambda}_d = \frac{d}{t_w}\sqrt{\frac{R_y}{E}}$$
+        <p class="vars">где $d$ — меньшая из фактических сторон $d=\min(a,h_w)$.</p> 
+      </li>
+      <li>
+        <span class="step-title">Критические местные напряжения</span>
+        $$\sigma_{cr,loc} = C_1 \cdot C_2 \frac{ R_y}{\lambda_w^2}$$
+        <p>В табл. 14 найдите $C_1$ по относительной длине отсека и $\rho=1.04\frac{l_{ef}}{h_w}$:</p>
+        <div element-type="table" class="table-container" id="X757">
+          <style type="text/css">#P0238 .td1 {width: 4.62em}#P0238 .td2 {width: 3.85em}#P0238 .td3 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px none black; border-right: 1px solid black; }#P0238 .td4 {width: 42.35em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P0238 .td5 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px none black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P0238 .td6 {width: 3.85em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P0238 .td7 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }</style>
+          <table id="P0238" class="wideTable">
+            <tr height="1">
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td2"></td>
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td1"></td>
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td1"></td>
+              </tr>
+            <tr>
+              <td valign="top" class="td3">
+                <p id="P02380000" class="formattext" align="center"><span class="tex-sym" style="white-space:nowrap" data-tex="\rho" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-250.gif"><i>ρ</i></span></p>
+                </td>
+              <td colspan="10" valign="top" class="td4">
+                <p id="P02380001" class="formattext" align="center">Значения <span class="tex-sym" style="white-space:nowrap" data-tex="c_1" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-251.gif"><i>c</i><sub>1</sub></span> при <span class="math-sym" data-tex="\frac{a}{h_{ef}}" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-252.png"></span> <span class="math-sym" data-tex="\frac{a_1}{h_{ef}}" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-253.png"></span>$  \frac{a}{h_{ef}}$, равном</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td5"></td>
+              <td valign="top" class="td6">
+                <p id="P02380003" class="formattext" align="center">0,50</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380004" class="formattext" align="center">0,60</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380005" class="formattext" align="center">0,67</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380006" class="formattext" align="center">0,80</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380007" class="formattext" align="center">1,0</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380008" class="formattext" align="center">1,2</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380009" class="formattext" align="center">1,4</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238000A" class="formattext" align="center">1,6</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238000B" class="formattext" align="center">1,8</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238000C" class="formattext" align="center"><span class="tex-sym" style="white-space:nowrap" data-tex="\ge" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-254.gif">≥</span>2,0</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P0238000D" class="formattext" align="center">0,10</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238000E" class="formattext" align="center">56,7</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238000F" class="formattext" align="center">46,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380010" class="formattext" align="center">41,8</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380011" class="formattext" align="center">34,9</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380012" class="formattext" align="center">28,5</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380013" class="formattext" align="center">24,5</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380014" class="formattext" align="center">21,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380015" class="formattext" align="center">19,5</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380016" class="formattext" align="center">17,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380017" class="formattext" align="center">16,2</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P02380018" class="formattext" align="center">0,15</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380019" class="formattext" align="center">38,9</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238001A" class="formattext" align="center">31,3</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238001B" class="formattext" align="center">27,9</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238001C" class="formattext" align="center">23,0</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238001D" class="formattext" align="center">18,6</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238001E" class="formattext" align="center">16,2</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238001F" class="formattext" align="center">14,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380020" class="formattext" align="center">13,6</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380021" class="formattext" align="center">12,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380022" class="formattext" align="center">12,0</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P02380023" class="formattext" align="center">0,20</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380024" class="formattext" align="center">33,9</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380025" class="formattext" align="center">26,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380026" class="formattext" align="center">23,5</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380027" class="formattext" align="center">19,2</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380028" class="formattext" align="center">15,4</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380029" class="formattext" align="center">13,3</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238002A" class="formattext" align="center">12,1</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238002B" class="formattext" align="center">11,3</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238002C" class="formattext" align="center">10,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238002D" class="formattext" align="center">10,2</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P0238002E" class="formattext" align="center">0,25</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238002F" class="formattext" align="center">30,6</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380030" class="formattext" align="center">24,9</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380031" class="formattext" align="center">20,3</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380032" class="formattext" align="center">16,2</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380033" class="formattext" align="center">12,9</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380034" class="formattext" align="center">11,1</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380035" class="formattext" align="center">10,0</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380036" class="formattext" align="center">9,4</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380037" class="formattext" align="center">9,0</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380038" class="formattext" align="center">8,7</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P02380039" class="formattext" align="center">0,30</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238003A" class="formattext" align="center">28,9</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238003B" class="formattext" align="center">21,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238003C" class="formattext" align="center">18,5</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238003D" class="formattext" align="center">14,5</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238003E" class="formattext" align="center">11,3</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238003F" class="formattext" align="center">9,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380040" class="formattext" align="center">8,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380041" class="formattext" align="center">8,1</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380042" class="formattext" align="center">7,8</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380043" class="formattext" align="center">7,6</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P02380044" class="formattext" align="center">0,35</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380045" class="formattext" align="center">28,0</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380046" class="formattext" align="center">20,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380047" class="formattext" align="center">17,4</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380048" class="formattext" align="center">13,4</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380049" class="formattext" align="center">10,2</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238004A" class="formattext" align="center">8,6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238004B" class="formattext" align="center">7,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238004C" class="formattext" align="center">7,2</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P0238004D" class="formattext" align="center">6,9</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P0238004E" class="formattext" align="center">6,7</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td7">
+                <p id="P0238004F" class="formattext" align="center">0,40</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380050" class="formattext" align="center">27,4</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380051" class="formattext" align="center">20,0</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380052" class="formattext" align="center">16,8</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380053" class="formattext" align="center">12,7</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380054" class="formattext" align="center">9,5</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380055" class="formattext" align="center">7,9</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380056" class="formattext" align="center">7,0</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380057" class="formattext" align="center">6,6</p>
+                </td>
+              <td valign="top" class="td6">
+                <p id="P02380058" class="formattext" align="center">6,3</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P02380059" class="formattext" align="center">6,1</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+        <p>В табл. 15 — $C_2$ по той же $\delta$:</p>
+        <div element-type="table" class="table-container" id="X761">
+          <style type="text/css">#P023B .td1 {width: 4.62em}#P023B .td2 {width: 5.39em}#P023B .td3 {width: 6.16em}#P023B .td4 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px none black; border-right: 1px solid black; }#P023B .td5 {width: 43.12em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P023B .td6 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px none black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P023B .td7 {width: 5.39em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P023B .td8 {width: 4.62em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }#P023B .td9 {width: 6.16em;padding-left: 0.62em; padding-right: 0.62em;border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black; border-right: 1px solid black; }</style>
+          <table id="P023B" class="wideTable">
+            <tr height="1">
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td2"></td>
+              <td class="td2"></td>
+              <td class="td1"></td>
+              <td class="td2"></td>
+              <td class="td2"></td>
+              <td class="td2"></td>
+              <td class="td3"></td>
+              </tr>
+            <tr>
+              <td valign="top" class="td4">
+                <p id="P023B0000" class="formattext" align="center"><span class="tex-sym" style="white-space:nowrap" data-tex="\delta" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-255.gif"><i>δ</i></span></p>
+                </td>
+              <td colspan="8" valign="top" class="td5">
+                <p id="P023B0001" class="formattext" align="center">Значения коэффициента <span class="tex-sym" style="white-space:nowrap" data-tex="c_2" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-256.gif"><i>c</i><sub>2</sub></span> при <span class="math-sym" data-tex="\frac{a}{h_{ef}}" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-257.png"></span> <span class="math-sym" data-tex="\frac{a_1}{h_{ef}}" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-258.png"></span>$\frac{a}{h_{ef}}$, равном</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td6"></td>
+              <td valign="top" class="td7">
+                <p id="P023B0003" class="formattext" align="center">0,50</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0004" class="formattext" align="center">0,60</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0005" class="formattext" align="center">0,67</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B0006" class="formattext" align="center">0,80</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0007" class="formattext" align="center">1,00</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0008" class="formattext" align="center">1,20</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0009" class="formattext" align="center">1,40</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B000A" class="formattext" align="center"><span class="tex-sym" style="white-space:nowrap" data-tex="\ge" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-259.gif">≥</span>1,60</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B000B" class="formattext" align="center"><span class="math-sym" data-tex="\leq" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-260.gif"></span>1</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B000C" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B000D" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B000E" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B000F" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0010" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0011" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0012" class="formattext" align="center">1,56</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B0013" class="formattext" align="center">1,56</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B0014" class="formattext" align="center">2</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0015" class="formattext" align="center">1,64</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0016" class="formattext" align="center">1,64</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0017" class="formattext" align="center">1,64</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B0018" class="formattext" align="center">1,67</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0019" class="formattext" align="center">1,76</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B001A" class="formattext" align="center">1,82</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B001B" class="formattext" align="center">1,84</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B001C" class="formattext" align="center">1,85</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B001D" class="formattext" align="center">4</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B001E" class="formattext" align="center">1,66</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B001F" class="formattext" align="center">1,67</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0020" class="formattext" align="center">1,69</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B0021" class="formattext" align="center">1,75</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0022" class="formattext" align="center">1,88</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0023" class="formattext" align="center">2,01</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0024" class="formattext" align="center">2,09</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B0025" class="formattext" align="center">2,12</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B0026" class="formattext" align="center">6</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0027" class="formattext" align="center">1,67</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0028" class="formattext" align="center">1,68</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0029" class="formattext" align="center">1,70</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B002A" class="formattext" align="center">1,77</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B002B" class="formattext" align="center">1,92</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B002C" class="formattext" align="center">2,08</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B002D" class="formattext" align="center">2,19</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B002E" class="formattext" align="center">2,26</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B002F" class="formattext" align="center">10</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0030" class="formattext" align="center">1,68</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0031" class="formattext" align="center">1,69</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0032" class="formattext" align="center">1,71</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B0033" class="formattext" align="center">1,78</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0034" class="formattext" align="center">1,96</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0035" class="formattext" align="center">2,14</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0036" class="formattext" align="center">2,28</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B0037" class="formattext" align="center">2,38</p>
+                </td>
+              </tr>
+            <tr>
+              <td valign="top" class="td8">
+                <p id="P023B0038" class="formattext" align="center"><span class="tex-sym" style="white-space:nowrap" data-tex="\ge" data-img="s08-raschet-elementov-stalnykh-konstruktsii-pri-izgibe/sec-8-5-5__sym-261.gif">≥</span>30</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B0039" class="formattext" align="center">1,68</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B003A" class="formattext" align="center">1,70</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B003B" class="formattext" align="center">1,72</p>
+                </td>
+              <td valign="top" class="td8">
+                <p id="P023B003C" class="formattext" align="center">1,80</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B003D" class="formattext" align="center">1,99</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B003E" class="formattext" align="center">2,20</p>
+                </td>
+              <td valign="top" class="td7">
+                <p id="P023B003F" class="formattext" align="center">2,38</p>
+                </td>
+              <td valign="top" class="td9">
+                <p id="P023B0040" class="formattext" align="center">2,52</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+          
+      </li>
+      
+      <li>
+        <span class="step-title">Если условие не выполняется</span>
+        <p class="method-text">Уменьшается шаг рёбер жёсткости (добавляются рёбра, отсеки дробятся) и проверка повторяется. Если рёбер становится слишком много, то придется увеличить толщину стенки.</p>
+      </li>
+    </ol>
+  </div>
+
+
+  <!--<div class="card animate-in">
+    <h2>Результат расчёта</h2>
+    <p class="method-text">Приведите схему с номерами отсеков и шагом рёбер. Для каждого проверенного отсека запишите $a/h_w$, усилия, действующие и критические напряжения, номера использованных таблиц СП и итог проверки. Укажите номер отсека с наибольшим использованием несущей способности. Принятую расстановку рёбер перенесите на чертёж балки.</p>
+  </div>-->
+
+  <nav class="pager-nav">
+    <a href="main-beam-reduced-stress.html"><span><span class="dir">Назад</span>2.5. Приведённые напряжения</span></a>
+    <a href="stiffener.html" class="next"><span><span class="dir">Далее</span>2.7. Ребро жёсткости</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>2.6. Местная устойчивость стенки</strong> — пункт раздела «Порядок расчёта балочной клетки».<br>
+  Проверка — по СП 16.13330.2017 «Стальные конструкции», раздел 8.5, таблицы 12–16, 18.
+</footer>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/course-menu.js?v=7"></script>
+</body>
+</html>
