@@ -9,6 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css?v=7">
   <link rel="stylesheet" href="../../css/course-menu.css?v=6">
+  <style>
+    .column-cap-view {
+      display: block;
+      width: 100%;
+      height: clamp(330px, 55vw, 460px);
+      border: 0;
+      border-radius: 6px;
+      background: #0e1319;
+    }
+  </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
@@ -48,18 +58,47 @@
 
   <div class="card animate-in">
     <h2>Конструктивная схема</h2>
-    <p>Оголовок — это верхний узел колонны. В нём надо решить простой вопрос: через какие детали реакция балки попадёт в стержень? Если балка подходит <strong>сбоку</strong>, она садится обработанным торцом ребра из <a href="bearing-stiffener.html">п. 2.8</a> на маленькую полку — опорный столик. Столик передаёт реакцию через свои швы в пояс колонны. Болты держат балку в проектном положении; в показанной схеме вертикальную реакцию через них не передаём. Для двух балок каждый столик рассчитываем на реакцию своей балки, даже если на колонну в сумме действует $N$.</p>
+    <p>Оголовок — это верхний узел колонны. В нём надо решить простой вопрос: через какие детали реакция балки попадёт в стержень? Если балка подходит <strong>сбоку</strong>, она садится обработанным торцом ребра из <a href="bearing-stiffener.html">п. 2.8</a> непосредственно на опорный столик. Столик передаёт реакцию через свои швы в пояс колонны. Тонкая монтажная прокладка заполняет зазор между вертикальными поверхностями ребра и пояса. Болты проходят через ребро, прокладку и пояс и держат балку в проектном положении; вертикальную реакцию через них не передаём. Для двух балок каждый столик рассчитываем на реакцию своей балки, даже если на колонну в сумме действует $N$.</p>
     <figure class="guide-figure">
       <div class="guide-figure__media">
-        <svg viewBox="0 0 530 240" width="100%" role="img" aria-label="Примыкание сбоку: ребро балки опирается на столик. На фасаде столика показаны два вертикальных шва и нижний горизонтальный">
-          <path fill="#71869a" d="M75 26h31v184H75z M149 42h114v69H149z M309 40h184v165H309z"/>
-          <path fill="#d68847" d="M129 42h20v83h-20z M106 125h61v59h-61z M337 88h128v92H337z"/>
-          <path fill="none" stroke="#fdd79c" stroke-width="5" d="M337 91v89m128-89v89 M337 180h128"/>
-          <path fill="none" stroke="currentColor" stroke-width="2" d="M139 12v23m-5-7 5 7 5-7 M206 155h-32m6-5-6 5 6 5 M318 88v92m-5-92h10m-10 92h10 M337 193h128m-128-5v10m128-10v10"/>
-          <g fill="currentColor" font-size="16"><text x="155" y="24">Qоп</text><text x="182" y="148">столик</text><text x="287" y="140">hст</text><text x="386" y="222">bст</text><text x="103" y="228">Вид сбоку</text><text x="321" y="29">Пояс колонны спереди</text></g>
+        <svg viewBox="0 0 640 268" width="100%" role="img" aria-label="Торцевые рёбра двух балок опираются непосредственно на столики. Болты проходят сквозь рёбра, тонкие прокладки и пояса колонны. Справа показаны швы столика.">
+          <g stroke="#334555" stroke-width="1.4">
+            <path fill="#8ca0b2" d="M30 58h126v83H30z M264 58h126v83H264z M174 58h72v173h-72z"/>
+            <path fill="#62798e" d="M30 58h126v7H30z M30 134h126v7H30z M264 58h126v7H264z M264 134h126v7H264z M174 58h6v173h-6z M240 58h6v173h-6z"/>
+            <path fill="#c6a37d" d="M156 58h12v91h-12z M252 58h12v91h-12z"/>
+            <path fill="#cfdae2" d="M168 73h6v57h-6z M246 73h6v57h-6z"/>
+            <path fill="#d68847" d="M152 149h22v44h-22z M246 149h22v44h-22z"/>
+            <!-- Пояс колонны со столиком и прокладкой; торцевое ребро показано контуром. -->
+            <path fill="#8ca0b2" d="M466 58h140v173H466z"/>
+            <path fill="#d68847" d="M477 149h118v44H477z"/>
+            <path fill="#cfdae2" d="M484 73h104v57H484z"/>
+            <path fill="none" stroke-dasharray="4 3" d="M484 58h104v91H484z"/>
+          </g>
+          <path fill="none" stroke="#ffe0a6" stroke-width="4" d="M478 152v40h116v-40"/>
+          <g fill="none" stroke="#23323e" stroke-width="3">
+            <path d="M155 81h30m-30 20h30m-30 20h30m50-40h30m-30 20h30m-30 20h30"/>
+          </g>
+          <g fill="#23323e">
+            <circle cx="505" cy="81" r="3.5"/><circle cx="567" cy="81" r="3.5"/>
+            <circle cx="505" cy="101" r="3.5"/><circle cx="567" cy="101" r="3.5"/>
+            <circle cx="505" cy="121" r="3.5"/><circle cx="567" cy="121" r="3.5"/>
+          </g>
+          <path fill="none" stroke="currentColor" stroke-width="1.5" d="M162 29v23m-5-6 5 6 5-6 M258 29v23m-5-6 5 6 5-6 M100 173h49 M302 101h-35 M296 159h-14l-32-37 M447 149v44m-4-44h8m-8 44h8 M477 210h118m-118-4v8m118-8v8"/>
+          <g fill="currentColor" font-size="15">
+            <text x="162" y="23" text-anchor="middle">Q₁</text><text x="258" y="23" text-anchor="middle">Q₂</text>
+            <text x="36" y="178">Столик</text><text x="308" y="106">Болты</text>
+            <text x="302" y="164">Прокладка</text>
+            <text x="421" y="176">hст</text><text x="536" y="227" text-anchor="middle">bст</text>
+            <text x="210" y="254" text-anchor="middle">Продольный вид</text>
+            <text x="536" y="254" text-anchor="middle">Пояс колонны со столиком</text>
+          </g>
         </svg>
       </div>
-      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Слева видно, откуда приходит нагрузка, справа — куда можно наложить швы. Верх столика оставляем ровным, чтобы торец ребра плотно сел на него.</figcaption>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Торцевое ребро каждой балки опирается прямо на столик. Тонкая прокладка расположена за ребром, между ним и поясом колонны. Монтажные болты показаны тёмным, швы столика справа выделены светлым.</figcaption>
+    </figure>
+    <figure class="guide-figure">
+      <iframe class="column-cap-view" src="../3d_view.html?preview=column-cap" title="3D-модель оголовка колонны: опирание сбоку и сверху" loading="lazy"></iframe>
+      <figcaption class="guide-figure__caption">3D-вид узла. Переключите схему опирания и поверните модель, чтобы рассмотреть детали.</figcaption>
     </figure>
   </div>
 
@@ -98,14 +137,33 @@
     <p>Тогда столика нет. Пример Ахмедова сделан именно так: ребро балки опирается на верхнюю плиту, под плитой стоят рёбра оголовка в створе этой нагрузки. Здесь важно не только подобрать толщину, но и совместить рёбра на разрезе. Иначе плита окажется мостиком между местом приложения силы и ребром.</p>
     <figure class="guide-figure">
       <div class="guide-figure__media">
-        <svg viewBox="0 0 490 196" width="100%" role="img" aria-label="Опирание сверху: две реакции передаются через плиту на вертикальные рёбра оголовка, затем в стенку колонны">
-          <path fill="#71869a" d="M89 42h137v33H89z M259 42h136v33H259z M125 86h235v12H125z M230 98h20v82h-20z"/>
-          <path fill="#d68847" d="M199 42h20v44h-20z M265 42h20v44h-20z M198 98h32v61h-32z M250 98h35v61h-35z"/>
-          <path fill="none" stroke="currentColor" stroke-width="2" d="M209 13v22m-5-7 5 7 5-7 M275 13v22m-5-7 5 7 5-7 M363 91h28 M288 132h30"/>
-          <g fill="currentColor" font-size="16"><text x="157" y="26">Q₁</text><text x="292" y="26">Q₂</text><text x="397" y="97">плита</text><text x="324" y="139">рёбра</text></g>
+        <svg viewBox="0 0 640 268" width="100%" role="img" aria-label="Две главные балки опираются выступами торцевых рёбер на общую плиту оголовка. Болты стыка проходят через оба ребра и тонкую прокладку между ними. Нижние пояса прикреплены к плите анкерами. Под плитой видны трапециевидное ребро и диафрагма.">
+          <g stroke="#334555" stroke-width="1.4">
+            <path fill="#8ca0b2" d="M30 58h165v83H30z M221 58h169v83H221z M175 158h66v73h-66z"/>
+            <path fill="#62798e" d="M30 58h165v7H30z M30 134h165v7H30z M221 58h169v7H221z M221 134h169v7H221z M175 158h6v73h-6z M235 158h6v73h-6z"/>
+            <path fill="#c6a37d" d="M195 58h10v92h-10z M211 58h10v92h-10z"/>
+            <path fill="#cfdae2" d="M205 73h6v57h-6z"/>
+            <path fill="#d68847" d="M164 150h88v8h-88z M204 158h8v34h-8z M183 192h50v6h-50z"/>
+            <!-- Поперечный разрез через ребро под плитой: трапеция и диафрагма. -->
+            <path fill="#a5b6c4" d="M473 158h124v73H473z" stroke-dasharray="4 3"/>
+            <path fill="#62798e" d="M531 158h8v73h-8z"/>
+            <path fill="#d68847" d="M456 150h158v8H456z M478 158h114l-22 34h-70z M500 192h70v6h-70z"/>
+          </g>
+          <path fill="none" stroke="#23323e" stroke-width="3" d="M194 81h28m-28 20h28m-28 20h28 M184 131v32m-5-32h10m-10 32h10 M232 131v32m-5-32h10m-10 32h10"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.5" d="M200 29v23m-5-6 5 6 5-6 M216 29v23m-5-6 5 6 5-6 M251 37h-24l-19 36 M280 101h-54 M274 174h-25l-14-14 M494 128v19 M574 169h29 M568 196h38"/>
+          <g fill="currentColor" font-size="15">
+            <text x="195" y="23" text-anchor="end">Q₁</text><text x="221" y="23">Q₂</text>
+            <text x="257" y="42">Прокладка</text>
+            <text x="286" y="106">Болты стыка</text><text x="280" y="179">Анкерные болты</text>
+            <text x="463" y="122">Плита оголовка</text>
+            <text x="625" y="185" text-anchor="end">Ребро</text>
+            <text x="606" y="215" text-anchor="end">Диафрагма</text>
+            <text x="210" y="254" text-anchor="middle">Продольный вид</text>
+            <text x="535" y="254" text-anchor="middle">Поперечный разрез оголовка</text>
+          </g>
         </svg>
       </div>
-      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 2</span> Принцип передачи усилия при опирании сверху. Расположение рёбер уточняем по разрезам конкретного узла.</figcaption>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 2</span> Выступы торцевых рёбер обеих балок опираются на общую плиту. Болты стыка проходят через оба ребра и тонкую прокладку между ними. Под плитой показаны трапециевидное ребро и диафрагма.</figcaption>
     </figure>
     <p>По каждой балке проверяем контакт ребра с плитой на смятие, как в п. 2.8. Назначаем верхнюю плиту и проверяем её участки между опорами на изгиб от давления балки, если нагрузка передаётся не прямо над рёбрами. Для предварительного подбора рёбер можно, как в примере, разнести давление в плите под 45°: $l_{\mathrm{ef}}=b_0+2t_{\mathrm{пл}}$, но не шире фактически работающего участка. Это учебная модель, она не увеличивает площадь контакта ребра балки с плитой.</p>
     <p>Распределяем сумму реакций $N$ между рёбрами по схеме, при симметрии — поровну. Проверяем приогнанные торцы рёбер на смятие ($F/A\le R_p\gamma_c$), сжатые участки — на устойчивость. Затем проверяем швы передачи усилия по п. 14.1.16 и срез примыкающей стенки по <a href="https://docs.cntd.ru/document/456069588/titles/7DU0KD">табл. 2 СП</a>: $R_s=0{,}58R_y$. Например, если $N$ уходит через две одинаковые плоскости среза стенки толщиной $t_w'$ на высоте $h_r$, то $\tau=N/(2h_rt_w')\le R_s\gamma_c$. При другой раскладке берём фактические плоскости и усилия. Схема для сквозной колонны из п. 5.5 PDF-методички сама по себе к сварному сплошному двутавру не переносится.</p>

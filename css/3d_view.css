@@ -316,3 +316,20 @@ section.off{opacity:.42;pointer-events:none;filter:grayscale(.5)}
   .selName{font-size:10px}
   .selHiddenRow{font-size:9px;gap:6px}
 }
+
+/* Встроенное окно оголовка в п. 3.4 */
+.cap-preview body.has-course-menu{padding-top:0}
+.cap-preview .course-menu,
+.cap-preview .site-search-trigger,
+.cap-preview #app #panel,
+.cap-preview #app #ctrl,
+.cap-preview #app #chips,
+.cap-preview #app #cards,
+.cap-preview #app #stamp,
+.cap-preview #app #layoutBtn{display:none}
+.cap-preview #app.board{display:block;height:100dvh;padding:0;overflow:hidden}
+.cap-preview #app.board #stage{width:100%;height:100%;border:0;border-radius:0}
+.cap-preview #view{touch-action:none}
+#capTools:not([hidden]){top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#app.board #capTools .chip{pointer-events:auto;background:#202b36;color:var(--paper);border-color:#617181}
+#app.board #capTools .chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}

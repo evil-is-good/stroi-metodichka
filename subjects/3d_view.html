@@ -7,7 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/3d_view.css?v=11">
+<link rel="stylesheet" href="../css/3d_view.css?v=12">
+<script>
+  if (new URLSearchParams(location.search).get('preview') === 'column-cap') {
+    document.documentElement.classList.add('cap-preview');
+  }
+</script>
 <link rel="stylesheet" href="../css/course-menu.css?v=6">
 <script defer src="../js/search.js"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CZKCSQV"></script>
@@ -218,6 +223,11 @@ window.addEventListener('error', function(e){
 <main id="stage">
   <canvas id="view"></canvas>
   <div id="vig"></div>
+  <div class="ovl" id="capTools" role="group" aria-label="Схема опирания главных балок" hidden>
+    <button class="chip on" type="button" data-cap-joint="side" aria-pressed="true">Сбоку на столик</button>
+    <button class="chip" type="button" data-cap-joint="top" aria-pressed="false">Сверху на плиту</button>
+    <button class="chip" type="button" id="capFit">Вписать</button>
+  </div>
   <button id="panelBtn">☰ Параметры</button>
 
   <div class="ovl" id="chips">
@@ -227,6 +237,9 @@ window.addEventListener('error', function(e){
     <div class="chip on" data-l="gir">Главные</div>
     <div class="chip on" data-l="col">Колонны</div>
     <div class="chip on" data-l="found">Фундаменты</div>
+    <button class="chip on" type="button" data-l="frame" aria-pressed="true" title="Связи, фахверк, второй этаж и крыша не входят в массу и ведомость балочной клетки">Каркас здания · вне расчёта</button>
+    <button class="chip on" type="button" data-l="walls" aria-pressed="true" title="Стеновые сэндвич-панели, окна, дверь и ворота вне расчёта">Стены и проёмы</button>
+    <button class="chip on" type="button" data-l="roof" aria-pressed="true" title="Кровельные сэндвич-панели вне расчёта">Кровля</button>
     <div class="chip on" data-l="dims">Размеры</div>
     <div class="chip act" id="autoChip">⟳ Автообзор</div>
     <div class="chip" id="fitChip">⌖ Вписать</div>
@@ -295,6 +308,6 @@ window.addEventListener('error', function(e){
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../js/course-menu.js?v=7"></script>
-<script src="../js/3d_view.js?v=20"></script>
+<script src="../js/3d_view.js?v=28"></script>
 </body>
 </html>
