@@ -1083,7 +1083,7 @@ const travArea = (travBotW + travTopW)/2*travH - Math.PI*0.028*0.028;
 const boltVol = 4*(Math.PI*rodR*rodR*(rodTop - rodBot) + 2*Math.PI*0.032*0.032*nutH + Math.PI*0.042*0.042*washerH);
 mBase += (plateW*plateD*plateT + 2*travArea*travT + 2*capW*capD*capT + boltVol)*RHO;
 }else{
-/* Шарнирная база: фундамент → подколонник → подливка → плита → анкеры */
+/* Шарнирная база: фундамент → подколонник → подливка → плита с рёбрами и анкерами */
 const elFound = newPickElement('Фундамент');
 const elBase = newPickElement('База колонны');
   const plateW = Math.max(secH + 0.30, 0.48);
@@ -1098,9 +1098,31 @@ const elBase = newPickElement('База колонны');
    ped.position.set(x, footH + pedH/2, z); gFound.add(attachPick(elFound, ped));
    const grout = box(plateW + 0.04, groutT, plateD + 0.04, MAT.grout);
    grout.position.set(x, footH + pedH + groutT/2, z); gFound.add(attachPick(elFound, grout));
-   const plate = box(plateW, plateT, plateD, MAT.plate);
-   plate.position.set(x, FBASE - plateT/2, z); gFound.add(attachPick(elBase, plate));
-   const ax = plateW/2 - 0.075, az = plateD/2 - 0.075;
+    const plate = box(plateW, plateT, plateD, MAT.plate);
+    plate.position.set(x, FBASE - plateT/2, z); gFound.add(attachPick(elBase, plate));
+    if(colH > 0.01){
+      /* Два ребра вдоль X, по наружным кромкам полок. Скосы идут от полок к краям плиты. */
+      const elRibs = newPickElement('Рёбра жёсткости базы');
+      const ribT = 0.012;
+      const ribH = Math.min(clamp(secH*0.6, 0.12, 0.30), colH);
+      const toeH = Math.min(0.025, ribH/3);
+      const ribHalfW = plateW/2 - 0.025;
+      const shape = new THREE.Shape();
+      shape.moveTo(-ribHalfW, 0);
+      shape.lineTo(ribHalfW, 0);
+      shape.lineTo(ribHalfW, toeH);
+      shape.lineTo(colHX, ribH);
+      shape.lineTo(-colHX, ribH);
+      shape.lineTo(-ribHalfW, toeH);
+      shape.closePath();
+      for(const sz of [-1,1]){
+        const rib = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, {depth:ribT, bevelEnabled:false}), MAT.trav);
+        rib.castShadow = true; rib.receiveShadow = true;
+        rib.position.set(x, FBASE, z + sz*(colHZ + ribT/2) - ribT/2);
+        gFound.add(attachPick(elRibs, rib));
+      }
+    }
+    const ax = plateW/2 - 0.075, az = plateD/2 - 0.075;
    const rodR = 0.012, rodBot = 0.10;
    const washerH = 0.006, nutH = 0.022;
    const rodTop = FBASE + washerH + 2*nutH + 0.03;
