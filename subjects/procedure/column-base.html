@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <link rel="stylesheet" href="../../css/style.css?v=8">
   <link rel="stylesheet" href="../../css/course-menu.css?v=6">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -50,6 +50,10 @@
     <h2>Постановка задачи</h2>
     <p>Поставьте колонну прямо на бетон. Почти всё усилие придётся на узкие полоски под стенкой и поясами. Идея базы в том, чтобы разнести это усилие на большую площадь. Для этого снизу ставим плиту, а по бокам стержня — две траверсы. Бетон давит на плиту снизу вверх, и та изгибается между стенкой, поясами и траверсами. Поэтому сначала найдём, какой площади хватит бетону, потом — какой толщины хватит стали.</p>
     <p>Ниже — симметричная база центрально-сжатой колонны с плотной подливкой и равномерным отпором. Если по расчётной схеме у базы есть момент или отрыв, давление по всей площади уже не будет одинаковым: понадобится отдельный расчёт контакта и анкеров (не наш случай).</p>
+    <figure class="guide-figure">
+      <iframe class="guide-figure__model" src="../3d_view.html?preview=column-base" title="3D-модель базы колонны: шарнирная и жёсткая" loading="lazy"></iframe>
+      <figcaption class="guide-figure__caption">3D-вид узла. Переключайтесь между шарнирной базой с рёбрами жёсткости и жёсткой базой с траверсами. Модель можно повернуть и приблизить.</figcaption>
+    </figure>
   </div>
 
   <div class="card animate-in">
@@ -91,17 +95,40 @@
   <div class="card animate-in">
     <h2>Толщина плиты</h2>
     <figure class="guide-figure">
-      <div class="guide-figure__media">
-        <svg viewBox="0 0 510 290" width="100%" role="img" aria-label="Вид базы сверху. Между стенкой, поясами и траверсами участки 1, за торцами двутавра участки 2, снаружи траверс консоли 3">
-          <rect x="73" y="46" width="364" height="196" fill="#c6d3db" stroke="#71869a" stroke-width="2"/>
-          <path fill="#d68847" d="M73 80h364v11H73z M73 197h364v11H73z"/>
-          <path fill="#647b91" d="M159 91h12v106h-12z M339 91h12v106h-12z M171 139h168v10H171z"/>
-          <g fill="#20354b" font-size="17" text-anchor="middle"><text x="255" y="122">1</text><text x="255" y="178">1</text><text x="116" y="149">2</text><text x="395" y="149">2</text><text x="255" y="69">3</text><text x="255" y="230">3</text></g>
-          <path fill="none" stroke="currentColor" d="M73 34h364m-364-5v10m364-10v10 M59 46v196m-5-196h10m-10 196h10 M351 255h86m-86-5v10m86-10v10 M450 208v34m-5-34h10m-10 34h10"/>
-          <g fill="currentColor" font-size="16"><text x="251" y="26">L</text><text x="39" y="150">B</text><text x="389" y="277">a₁</text><text x="463" y="229">C</text></g>
+      <div class="guide-figure__media" style="max-width: 620px; margin-inline: auto;">
+        <svg viewBox="0 0 510 290" width="100%" role="img" aria-label="Жёсткая база по 3D-модели, вид сверху. Две траверсы идут вдоль стенки двутавра. На их концах лежат поперечные планки с четырьмя анкерами. Нижние кромки траверс короче опорной плиты.">
+          <text x="255" y="24" fill="currentColor" font-size="17" text-anchor="middle">Жёсткая база по 3D-модели · вид сверху</text>
+          <rect x="163" y="40" width="184" height="232" fill="#c6d3db" stroke="#71869a" stroke-width="2"/>
+          <path fill="#d68847" d="M111 91h288v9H111z M111 212h288v9H111z"/>
+          <path fill="#647b91" d="M184 100h6v112h-6z M320 100h6v112h-6z M190 154h130v4H190z"/>
+          <path fill="#879cae" stroke="#526879" d="M111 40h52v232h-52z M347 40h52v232h-52z"/>
+          <path fill="none" stroke="#653914" stroke-width="2" stroke-dasharray="4 3" d="M180 96h150 M180 216h150"/>
+          <g fill="#334555" stroke="#c6d3db" stroke-width="3">
+            <circle cx="137" cy="117" r="13"/><circle cx="137" cy="195" r="13"/>
+            <circle cx="373" cy="117" r="13"/><circle cx="373" cy="195" r="13"/>
+          </g>
+          <path fill="none" stroke="currentColor" d="M107 67h24 M107 117h16 M403 73h-62l-16 21 M403 245h-71 M107 243h19l41-24"/>
+          <g fill="currentColor" font-size="15">
+            <text x="103" y="72" text-anchor="end">Планка</text>
+            <text x="103" y="122" text-anchor="end">Анкер</text>
+            <text x="103" y="248" text-anchor="end">Траверса</text>
+            <text x="407" y="70">Низ</text><text x="407" y="88">траверсы</text>
+            <text x="407" y="242">Опорная</text><text x="407" y="260">плита</text>
+          </g>
+        </svg>
+        <svg viewBox="0 0 510 315" width="100%" role="img" aria-label="Расчётная схема плиты сверху. Траверсы условно доведены до края плиты. Между стенкой, поясами и траверсами участки 1, за торцами двутавра участки 2, снаружи траверс консоли 3.">
+          <text x="255" y="23" fill="currentColor" font-size="17" text-anchor="middle">Расчётная схема плиты · вид сверху</text>
+          <g transform="translate(0 26)">
+            <rect x="73" y="46" width="364" height="196" fill="#c6d3db" stroke="#71869a" stroke-width="2"/>
+            <path fill="#d68847" d="M73 80h364v11H73z M73 197h364v11H73z"/>
+            <path fill="#647b91" d="M159 91h12v106h-12z M339 91h12v106h-12z M171 139h168v10H171z"/>
+            <g fill="#20354b" font-size="17" text-anchor="middle"><text x="255" y="122">1</text><text x="255" y="178">1</text><text x="116" y="149">2</text><text x="395" y="149">2</text><text x="255" y="69">3</text><text x="255" y="230">3</text></g>
+            <path fill="none" stroke="currentColor" d="M73 34h364m-364-5v10m364-10v10 M59 46v196m-5-196h10m-10 196h10 M351 255h86m-86-5v10m86-10v10 M450 91v106m-5-106h10m-10 106h10 M450 208v34m-5-34h10m-10 34h10"/>
+            <g fill="currentColor" font-size="16"><text x="251" y="26">L</text><text x="39" y="150">B</text><text x="389" y="277">a₁</text><text x="463" y="150">d₁</text><text x="463" y="229">C</text></g>
+          </g>
         </svg>
       </div>
-      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Вид сверху. Рыжие полосы — траверсы, синим показан двутавр. Цифрами отмечены участки плиты, которые изгибаются по-разному.</figcaption>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Вверху — жёсткая база по 3D-модели: пунктиром показаны нижние кромки траверс, которыми они опираются на плиту. Внизу — учебная схема с траверсами по всей длине плиты и зонами изгиба 1–3.</figcaption>
     </figure>
     <ol class="steps">
       <li>
@@ -124,11 +151,11 @@
     </ol>
   </div>
 
-  <div class="card animate-in">
+  <!--<div class="card animate-in">
     <h2>Проверим на числах</h2>
     <p>Пусть $N_{\mathrm{б}}=1160$ кН, плита $340\times360$ мм, обрез $540\times560$ мм, плита стоит по центру. Тогда $p=9{,}48$ МПа, $\varphi_b\approx1{,}35$. При $R_b=8{,}5$ МПа и $\psi=1$ предел $11{,}5$ МПа, бетон проходит. Это иллюстрация для случая, в котором $8{,}5$ МПа — уже применимое в расчёте $R_b$.</p>
     <p>Если $b_{f,\mathrm{к}}=h_{\mathrm{к}}=240$ мм, $t_{f,\mathrm{к}}=t_{\mathrm{тр}}=12$ мм и $t_{w,\mathrm{к}}=8$ мм, получаем $a=116$ мм, $b=216$ мм, $a_1=60$ мм, $d_1=240$ мм, $C=38$ мм. По табл. Е.2 $\alpha_1\approx0{,}0965$, $\alpha_2\approx0{,}0474$. Тогда $m_a\approx12\,300$, $m_b\approx6\,040$, $m_2\approx17\,100$, $m_3\approx6\,840$ Н·мм/мм. Вот для чего проверяем все участки: здесь решающим оказался торцевой вылет. Для $R_y\gamma_c=235$ МПа получается $t_{\mathrm{пл}}\ge20{,}9$ мм; можно принять 22 мм, если для этой толщины подтверждено принятое сопротивление.</p>
-  </div>
+  </div>-->
 
   <nav class="pager-nav">
     <a href="column-cap.html"><span><span class="dir">Назад</span>3.4. Оголовок колонны</span></a>

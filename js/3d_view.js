@@ -62,7 +62,9 @@ gapBase:   0.050, /* столик не доходит до низа колонн
 rowPitch:  0.38  /* шаг рядов монтажных болтов по высоте стенки */
 };
 /* ================= СЦЕНА ================= */
-const capPreview = document.documentElement.classList.contains('cap-preview');
+const capPreview = document.documentElement.classList.contains('column-cap-preview');
+const basePreview = document.documentElement.classList.contains('column-base-preview');
+const jointPreview = capPreview || basePreview;
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -332,7 +334,7 @@ togglePick(el, e.shiftKey || e.ctrlKey || e.metaKey);
 }
 });
 canvas.addEventListener('pointercancel', ()=>{ drag = null; });
-const minOrbitDistance = capPreview ? 0.6 : 3;
+const minOrbitDistance = jointPreview ? 0.6 : 3;
 canvas.addEventListener('wheel', e=>{ e.preventDefault(); orbit.gR = clamp(orbit.gR * Math.pow(0.95, -e.deltaY/53), minOrbitDistance, 320); },{passive:false});
 canvas.addEventListener('touchstart', e=>{ if(e.touches.length===2) lastPinch = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); },{passive:true});
 canvas.addEventListener('touchmove', e=>{
@@ -355,7 +357,7 @@ function fitCamera(){
  const up = new THREE.Vector3().crossVectors(back, right);
  const tanV = 0.82 * Math.tan(camera.fov*Math.PI/360), tanH = tanV * camera.aspect;
  const corner = new THREE.Vector3();
- let distance = capPreview ? minOrbitDistance : 5;
+ let distance = jointPreview ? minOrbitDistance : 5;
  for(const x of [b.min.x, b.max.x]) for(const y of [b.min.y, b.max.y]) for(const z of [b.min.z, b.max.z]){
    const offset = corner.set(x, y, z).sub(center);
    const depth = offset.dot(back);
@@ -929,7 +931,6 @@ function showColumnCap(x,z,gCol,gGir,colTop,girBot){
   model.add(joint);
   key.position.set(x+4,colTop+4,z+3);
   key.target.position.set(x,colTop,z);
-  $('status').textContent = 'Вращение — перетаскивание · масштаб — колесо';
 }
 function build(){
 resetPickState();
@@ -947,7 +948,7 @@ const colHX = secH/2, colHZ = secB/2;
 const z0 = -(ng-1)*sg/2, zMax = (ng-1)*sg/2;
 const zs = Array.from({length:ng}, (_,i)=> z0 + i*sg);
 const xs = []; for(let j=0;j<=nX;j++) xs.push(-LT/2 + j*L);
-const capX = xs[1], capZ = zs[1];
+const jointX = xs[1], jointZ = zs[1];
 const dnTop = p.elev - td;
 let girTop, secTop = null;
 if(complex){ secTop = dnTop - Hdn; girTop = secTop - Hsc; }
@@ -971,16 +972,16 @@ gGir=new THREE.Group(), gCol=new THREE.Group(), gFound=new THREE.Group(), gDims=
 groups.deck=gDeck; groups.dn=gDN; groups.sec=gSec; groups.gir=gGir; groups.col=gCol; groups.found=gFound; groups.dims=gDims;
 let mCol = 0, nCol = 0, mBase = 0;
 for(const x of xs) for(const z of zs){
-if(capPreview && (x !== capX || z !== capZ)) continue;
+if(jointPreview && (x !== jointX || z !== jointZ)) continue;
 if(colH > 0.01){
 const elCol = newPickElement('Колонна');
-const c = beam(p.col, MAT.col, colH);
+const c = beam(p.col, MAT.col, basePreview ? Math.min(colH, 0.75) : colH);
 /* поворот на 90° вокруг вертикальной оси: H вдоль X, B вдоль Z */
 c.rotation.order = 'YXZ';
 c.rotation.set(-Math.PI/2, Math.PI/2, 0);
 c.position.set(x + colHX, FBASE, z);
 gCol.add(attachPick(elCol, c)); nCol++; mCol += colH * p.col.A * RHO;
-if(topJoint){
+if(topJoint && !basePreview){
 const elHead = newPickElement('Оголовок колонны');
 /* плита — сечение колонны со свесами outX / outZ */
 const headW = secH + 2*HEAD.outX;
@@ -1149,6 +1150,12 @@ const elBase = newPickElement('База колонны');
    }
  }
 }
+if(basePreview){
+  model.add(gCol, gFound);
+  key.position.set(jointX+4,FBASE+4,jointZ+3);
+  key.target.position.set(jointX,FBASE,jointZ);
+  return;
+}
 let mGir = 0, nGir = 0, nGirRibs = 0;
 /* второстепенные — в каждой ячейке (пролёте главной балки): первая от начала
    ячейки на полшага, дальше с шагом «пролёт / число в ячейке» */
@@ -1239,7 +1246,7 @@ const tabH = Math.max(Math.min(Math.max(TABLE.height*Hg, TABLE.heightMin), colH 
 const tabW = Math.max(Math.min(ribW + 2*TABLE.overZ, secB - 0.002), 0.02);
 for(let i=0;i<ng;i++){
 const z = z0 + i*sg;
-if(capPreview && z !== capZ) continue;
+if(capPreview && z !== jointZ) continue;
 for(let j=0;j<nX;j++){
 const [xStart, xEnd] = girEnds[j];
 const elGir = newPickElement('Главная балка');
@@ -1325,7 +1332,7 @@ mGir += 2*nRow*boltMass(jBolt.d, gripJ);
 }
 }
 if(capPreview){
-  showColumnCap(capX,capZ,gCol,gGir,colTop,girBot);
+  showColumnCap(jointX,jointZ,gCol,gGir,colTop,girBot);
   return;
 }
 let mDN = 0, nDN = 0, mSec = 0, nSec = 0;
@@ -1616,7 +1623,7 @@ const st = $('stage'), w = st.clientWidth, h = st.clientHeight;
 if(w < 2 || h < 2) return;
 renderer.setSize(w, h, false);
 camera.aspect = w/h; camera.updateProjectionMatrix();
-if(capPreview) fitCamera();
+if(jointPreview) fitCamera();
 }
 new ResizeObserver(resize).observe($('stage'));
 window.addEventListener('resize', resize);
@@ -1634,21 +1641,30 @@ fillSelect('dnSel','g8239'); $('dnSel').value='18';
 fillSelect('scSel','g8239'); $('scSel').value='20';
 setCellUI();
 drawPreviews(readParams());
-if(capPreview){
+if(jointPreview){
   // В сцене остаются только узел и свет; окружение скрыто.
   for(const object of scene.children) if(object.isMesh || object.isLineSegments || object.isPoints) object.visible = false;
   scene.add(key.target);
-  $('capTools').hidden = false;
-  $('capFit').addEventListener('click', () => setView('iso'));
-  const buttons = [...document.querySelectorAll('[data-cap-joint]')];
-  for(const button of buttons) button.addEventListener('click', () => {
-    const joint = button.dataset.capJoint;
-    if(joint === gv('jointBeam')) return;
-    document.querySelector(`input[name="jointBeam"][value="${joint}"]`).checked = true;
+  $('status').textContent = 'Вращение — перетаскивание · масштаб — колесо';
+  const tools = $(capPreview ? 'capTools' : 'baseTools');
+  const inputName = capPreview ? 'jointBeam' : 'jointBase';
+  tools.hidden = false;
+  tools.querySelector('[data-joint-fit]').addEventListener('click', () => setView('iso'));
+  const buttons = [...tools.querySelectorAll('[data-joint-value]')];
+  const syncButtons = () => {
+    const active = gv(inputName);
     for(const option of buttons){
-      option.classList.toggle('on', option === button);
-      option.setAttribute('aria-pressed', String(option === button));
+      const selected = option.dataset.jointValue === active;
+      option.classList.toggle('on', selected);
+      option.setAttribute('aria-pressed', String(selected));
     }
+  };
+  syncButtons();
+  for(const button of buttons) button.addEventListener('click', () => {
+    const joint = button.dataset.jointValue;
+    if(joint === gv(inputName)) return;
+    document.querySelector(`input[name="${inputName}"][value="${joint}"]`).checked = true;
+    syncButtons();
     build();
     fitCamera();
   });

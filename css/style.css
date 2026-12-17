@@ -1906,6 +1906,15 @@ canvas {
   margin: 0 auto;
 }
 
+.guide-figure__model {
+  display: block;
+  width: 100%;
+  height: clamp(330px, 55vw, 460px);
+  border: 0;
+  border-radius: 6px;
+  background: #0e1319;
+}
+
 .guide-figure__caption {
   text-align: center;
 }

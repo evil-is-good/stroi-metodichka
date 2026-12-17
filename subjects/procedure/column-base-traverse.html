@@ -48,17 +48,42 @@
 
   <div class="card animate-in">
     <h2>Постановка задачи</h2>
-    <p>Плиту уже подобрали в <a href="column-base.html">п. 3.5</a>. Теперь рассчитаем рыжие полосы на её схеме — траверсы. Они здесь стоят вертикально. На каждую приходится половина усилия от колонны, которую передают два вертикальных шва у концов её поясов. Снизу на траверсу действует отпор от своей половины плиты. Если перевернуть привычную картинку балки, получится балка на двух опорах с двумя консолями: распределённая нагрузка только направлена вверх.</p>
+    <p>Плиту уже подобрали в <a href="column-base.html">п. 3.5</a>. Теперь рассчитаем траверсы — две вертикальные пластины по бокам двутавра. На каждую приходится половина усилия от колонны, которую передают два вертикальных шва у концов её поясов. Снизу на траверсу действует отпор от своей половины плиты. Если перевернуть привычную картинку балки, получится балка на двух опорах с двумя консолями: распределённая нагрузка только направлена вверх.</p>
     <figure class="guide-figure">
-      <div class="guide-figure__media">
-        <svg viewBox="0 0 520 230" width="100%" role="img" aria-label="Вид на одну траверсу: снизу отпор qтр вверх, сверху две равные силы от поясов вниз; пролёт s и два вылета e">
-          <path fill="#d68847" d="M56 85h408v65H56z"/>
-          <path fill="#71869a" d="M130 53h18v97h-18z M372 53h18v97h-18z M43 150h434v12H43z"/>
-          <path fill="none" stroke="currentColor" stroke-width="2" d="M139 13v33m-6-7 6 7 6-7 M381 13v33m-6-7 6 7 6-7 M73 194v-26m-4 5 4-5 4 5 M135 194v-26m-4 5 4-5 4 5 M197 194v-26m-4 5 4-5 4 5 M259 194v-26m-4 5 4-5 4 5 M321 194v-26m-4 5 4-5 4 5 M383 194v-26m-4 5 4-5 4 5 M445 194v-26m-4 5 4-5 4 5 M56 206h408m-408-5v10m83-10v10m242-10v10m83-10v10"/>
-          <g fill="currentColor" font-size="16"><text x="154" y="29">Nб/4</text><text x="397" y="29">Nб/4</text><text x="217" y="113">Траверса</text><text x="472" y="187">qтр</text><text x="92" y="225">e</text><text x="254" y="225">s</text><text x="418" y="225">e</text></g>
+      <div class="guide-figure__media" style="max-width: 620px; margin-inline: auto;">
+        <svg viewBox="0 0 520 343" width="100%" role="img" aria-label="Жёсткая база по 3D-модели, вид сбоку на траверсу. Трапециевидная траверса расширяется кверху, рядом с её нижней кромкой есть дренажное отверстие. Сверху по краям опорные планки и анкеры с двойными гайками.">
+          <text x="260" y="23" fill="currentColor" font-size="17" text-anchor="middle">Жёсткая база по 3D-модели · вид сбоку</text>
+          <path fill="#d2cabc" stroke="#928879" d="M43 303h434v35H43z M110 255h300v48H110z"/>
+          <path fill="#b9b19f" d="M151 242h218v13H151z"/>
+          <path fill="#71869a" stroke="#526879" d="M157 220h206v22H157z"/>
+          <path fill="#a5b7c5" d="M183 48h154v172H183z"/>
+          <path fill="#647b91" d="M183 48h7v172h-7z M330 48h7v172h-7z"/>
+          <path fill="#d68847" stroke="#9e5624" d="M104 79h312l-75 141H179z"/>
+          <circle cx="260" cy="190" r="12" fill="#b2c2ce" stroke="#9e5624"/>
+          <path fill="#879cae" stroke="#526879" d="M104 70h56v9h-56z M360 70h56v9h-56z"/>
+          <path fill="none" stroke="#334555" stroke-width="5" d="M132 45v210 M388 45v210"/>
+          <path fill="none" stroke="#334555" stroke-width="3" stroke-dasharray="4 4" d="M132 255v63h52v-18 M388 255v63h-52v-18"/>
+          <path fill="#334555" d="M119 67h26v3h-26z M375 67h26v3h-26z M122 55h20v11h-20z M378 55h20v11h-20z M122 43h20v11h-20z M378 43h20v11h-20z"/>
+          <path fill="none" stroke="currentColor" d="M94 75h10 M421 50h-23 M260 163v15 M368 231h18"/>
+          <g fill="currentColor" font-size="15">
+            <text x="90" y="80" text-anchor="end">Планка</text>
+            <text x="425" y="55">Анкер</text>
+            <text x="228" y="112">Траверса</text>
+            <text x="260" y="154" text-anchor="middle">Дренажное отверстие</text>
+            <text x="390" y="236">Опорная плита</text>
+          </g>
+        </svg>
+        <svg viewBox="0 0 520 259" width="100%" role="img" aria-label="Расчётная схема траверсы: снизу отпор qтр вверх, сверху две равные силы от поясов вниз; пролёт s и два вылета e">
+          <text x="260" y="23" fill="currentColor" font-size="17" text-anchor="middle">Расчётная схема траверсы</text>
+          <g transform="translate(0 29)">
+            <path fill="#d68847" d="M56 85h408v65H56z"/>
+            <path fill="#71869a" d="M130 53h18v97h-18z M372 53h18v97h-18z M43 150h434v12H43z"/>
+            <path fill="none" stroke="currentColor" stroke-width="2" d="M139 13v33m-6-7 6 7 6-7 M381 13v33m-6-7 6 7 6-7 M73 194v-26m-4 5 4-5 4 5 M135 194v-26m-4 5 4-5 4 5 M197 194v-26m-4 5 4-5 4 5 M259 194v-26m-4 5 4-5 4 5 M321 194v-26m-4 5 4-5 4 5 M383 194v-26m-4 5 4-5 4 5 M445 194v-26m-4 5 4-5 4 5 M56 206h408m-408-5v10m83-10v10m242-10v10m83-10v10"/>
+            <g fill="currentColor" font-size="16"><text x="154" y="29">Nб/4</text><text x="397" y="29">Nб/4</text><text x="217" y="113">Траверса</text><text x="472" y="187">qтр</text><text x="92" y="225">e</text><text x="254" y="225">s</text><text x="418" y="225">e</text></g>
+          </g>
         </svg>
       </div>
-      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Два пояса передают силу на одну траверсу. Между осями передачи сил — пролёт $s$, с обеих сторон — консоли $e$.</figcaption>
+      <figcaption class="guide-figure__caption"><span class="guide-figure__label">Рис. 1</span> Вверху — боковой вид жёсткой базы по 3D-модели: видна одна из двух траверс. Внизу — учебная схема для траверсы по всей длине плиты. Между осями передачи сил — пролёт $s$, с обеих сторон — консоли $e$.</figcaption>
     </figure>
   </div>
 

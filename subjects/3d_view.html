@@ -7,10 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/3d_view.css?v=12">
+<link rel="stylesheet" href="../css/3d_view.css?v=13">
 <script>
-  if (new URLSearchParams(location.search).get('preview') === 'column-cap') {
-    document.documentElement.classList.add('cap-preview');
+  const preview = new URLSearchParams(location.search).get('preview');
+  if (preview === 'column-cap' || preview === 'column-base') {
+    document.documentElement.classList.add('joint-preview', preview + '-preview');
   }
 </script>
 <link rel="stylesheet" href="../css/course-menu.css?v=6">
@@ -223,10 +224,15 @@ window.addEventListener('error', function(e){
 <main id="stage">
   <canvas id="view"></canvas>
   <div id="vig"></div>
-  <div class="ovl" id="capTools" role="group" aria-label="Схема опирания главных балок" hidden>
-    <button class="chip on" type="button" data-cap-joint="side" aria-pressed="true">Сбоку на столик</button>
-    <button class="chip" type="button" data-cap-joint="top" aria-pressed="false">Сверху на плиту</button>
-    <button class="chip" type="button" id="capFit">Вписать</button>
+  <div class="ovl joint-tools" id="capTools" role="group" aria-label="Схема опирания главных балок" hidden>
+    <button class="chip on" type="button" data-joint-value="side" aria-pressed="true">Сбоку на столик</button>
+    <button class="chip" type="button" data-joint-value="top" aria-pressed="false">Сверху на плиту</button>
+    <button class="chip" type="button" data-joint-fit>Вписать</button>
+  </div>
+  <div class="ovl joint-tools" id="baseTools" role="group" aria-label="Закрепление базы колонны" hidden>
+    <button class="chip on" type="button" data-joint-value="hinge" aria-pressed="true">Шарнирная</button>
+    <button class="chip" type="button" data-joint-value="fixed" aria-pressed="false">Жёсткая</button>
+    <button class="chip" type="button" data-joint-fit>Вписать</button>
   </div>
   <button id="panelBtn">☰ Параметры</button>
 
@@ -308,6 +314,6 @@ window.addEventListener('error', function(e){
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../js/course-menu.js?v=7"></script>
-<script src="../js/3d_view.js?v=29"></script>
+<script src="../js/3d_view.js?v=30"></script>
 </body>
 </html>
